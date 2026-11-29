@@ -77,12 +77,12 @@ namespace Sgl
         return it != _factories.end() ? it->second() : LocalizationMap();
     }
 
-    void InMemoryLocalizationProvider::AddLanguage(LanguageInfo languange, Func<LocalizationMap> factory)
+    void InMemoryLocalizationProvider::AddFactory(LanguageInfo languange, Func<LocalizationMap> factory)
     {
         _factories.emplace(std::move(languange), std::move(factory));
     }
 
-    bool InMemoryLocalizationProvider::HasLanguage(const LanguageInfo& language) const
+    bool InMemoryLocalizationProvider::HasFactory(const LanguageInfo& language) const
     {
         return _factories.find(language) != _factories.end();
     }

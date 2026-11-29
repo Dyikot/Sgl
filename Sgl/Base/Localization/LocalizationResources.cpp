@@ -22,12 +22,8 @@ namespace Sgl
 
 	std::string LocalizationResources::GetLocalizedString(std::string_view key) const
     {
-        if(auto it = _map.find(key); it != _map.end())
-        {
-            return it->second;
-        }
-
-        return std::string(key);
+		auto it = _map.find(key);
+		return it != _map.end() ? it->second : std::string(key);
     }
 
 	void LocalizationResources::LoadLocalization()

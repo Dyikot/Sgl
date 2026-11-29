@@ -14,7 +14,7 @@ namespace Sgl
 
 		std::size_t operator()(const char* str) const { return Hash()(str); }
 		std::size_t operator()(std::string_view str) const { return Hash()(str); }
-		std::size_t operator()(std::string const& str) const { return Hash()(str); }
+		std::size_t operator()(const std::string& str) const { return Hash()(str); }
 	};
 
 	//! @brief Splits a string into a vector of substrings based on a delimiter character

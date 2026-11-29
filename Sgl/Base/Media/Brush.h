@@ -21,8 +21,6 @@ namespace Sgl
 
 	constexpr bool IsTransparent(const Brush& brush)
 	{
-		return brush.index() == 0 
-			? std::get<Color>(brush).IsTransparent()
-			: !std::get<ImageSource>(brush);
+		return brush.index() == 0 ? std::get<Color>(brush).IsTransparent() : !std::get<ImageSource>(brush);
 	}
 }

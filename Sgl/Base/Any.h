@@ -99,10 +99,11 @@ namespace Sgl
         template<typename T, typename... TArgs>
         std::decay_t<T>& Emplace(TArgs&&... args)
         {
-            IStorage* newData = new Storage<std::decay_t<T>>(std::forward<TArgs>(args)...);
+            using TValue = std::decay_t<T>;
+            IStorage* newData = new Storage<TValue>(std::forward<TArgs>(args)...);
             std::swap(_data, newData);
             delete newData;
-            return _data->Get<std::decay_t<T>>();
+            return _data->Get<TValue>();
         }
 
         //! @brief Retrieves a reference to the stored value as T

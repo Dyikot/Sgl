@@ -108,7 +108,7 @@ namespace Sgl
 		{
 			if(property == p)
 			{
-				observer(property.InvokeGetter(static_cast<TProperty::Owner&>(sender)));
+				observer(property.InvokeGetter(static_cast<Owner&>(sender)));
 			}
 		}
 

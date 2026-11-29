@@ -1,5 +1,7 @@
 #include "TimeSpan.h"
 
+#include <format>
+
 namespace Sgl
 {
 	std::string TimeSpan::ToString() const

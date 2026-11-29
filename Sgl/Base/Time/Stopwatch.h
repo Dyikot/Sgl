@@ -36,6 +36,7 @@ namespace Sgl
 	private:
 		TimeSpan GetElapsedTime() const noexcept;
 
+	private:
 		using Clock = std::chrono::high_resolution_clock;
 		using TimePoint = std::chrono::steady_clock::time_point;
 

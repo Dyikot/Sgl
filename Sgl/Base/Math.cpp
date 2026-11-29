@@ -20,7 +20,7 @@ namespace Sgl::Math
 
 		const float step = 2 * PI / (count - 1);
 		std::vector<float> result(count);
-
+		
 		for(size_t i = 0; i < count; i++)
 		{
 			result[i] = func(i * step);

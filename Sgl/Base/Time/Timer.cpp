@@ -1,5 +1,7 @@
 #include "Timer.h"
-#include <future>
+
+#include <condition_variable>
+#include <mutex>
 
 using namespace std::chrono;
 
@@ -23,7 +25,7 @@ namespace Sgl
 		_thread = std::jthread([this](std::stop_token stopToken)
 		{
 			std::mutex mutex;
-			std::unique_lock<std::mutex> lock(mutex);
+			std::unique_lock lock(mutex);
 			std::condition_variable_any cv;
 			nanoseconds waitDuration((Duration - _stopwatch.Elapsed()).GetNanoseconds());
 

@@ -1,8 +1,8 @@
 #pragma once
 
-#include <format>
-#include <numeric>
-#include <compare>
+#include <limits>
+#include <string>
+#include <cstdint>
 
 namespace Sgl
 {

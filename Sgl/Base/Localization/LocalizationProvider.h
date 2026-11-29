@@ -35,12 +35,12 @@ namespace Sgl
         //! @brief Registers a new language factory
         //! @param language The language info
         //! @param factory A callable that returns a LocalizationMap when invoked
-        void AddLanguage(LanguageInfo languange, Func<LocalizationMap> factory);
+        void AddFactory(LanguageInfo languange, Func<LocalizationMap> factory);
 
         //! @brief Checks if a factory for a specific language is registered
         //! @param language The language info to check
         //! @return true if a factory exists, false otherwise
-        bool HasLanguage(const LanguageInfo& language) const;
+        bool HasFactory(const LanguageInfo& language) const;
 
     private:
         std::unordered_map<LanguageInfo, Func<LocalizationMap>> _factories;

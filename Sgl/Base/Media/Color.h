@@ -90,15 +90,15 @@ namespace Sgl
 		constexpr operator SDL_FColor() const noexcept
 		{
 			return SDL_FColor(
-				static_cast<float>(Red) * _toFloat, 
-				static_cast<float>(Green) * _toFloat, 
-				static_cast<float>(Blue) * _toFloat, 
-				static_cast<float>(Alpha) * _toFloat
+				static_cast<float>(Red) * ToFloatMultiplier, 
+				static_cast<float>(Green) * ToFloatMultiplier, 
+				static_cast<float>(Blue) * ToFloatMultiplier, 
+				static_cast<float>(Alpha) * ToFloatMultiplier
 			);
 		}
 
 	private:
-		static constexpr float _toFloat = 1.0f / 255.0f;
+		static constexpr float ToFloatMultiplier = 1.0f / 255.0f;
 	};
 
 	namespace Colors

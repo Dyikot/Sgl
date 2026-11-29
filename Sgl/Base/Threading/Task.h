@@ -70,7 +70,7 @@ namespace Sgl
 		}
 
 		template<typename TResult = T>
-		TResult Result() requires !std::is_void_v<TResult>
+		TResult Result() requires (!std::is_void_v<TResult>)
 		{
 			if(!_handle)
 			{

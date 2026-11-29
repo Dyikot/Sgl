@@ -30,7 +30,7 @@ namespace Sgl
 		SortedVector(std::initializer_list<T> init):
 			_items(init)
 		{
-			std::ranges::sort(_items, _comparer);
+			Sort();
 		}
 
 		//! @brief Copy constructor
@@ -75,12 +75,28 @@ namespace Sgl
 		//! @param range The range of elements to add
 		void AddRange(std::ranges::range auto&& range)
 		{
-			if constexpr(std::ranges::sized_range<decltype(range)>)
+			using TRange = decltype(range);
+			
+			if constexpr(std::ranges::sized_range<TRange>)
 			{
 				_items.reserve(_items.size() + std::ranges::size(range));
 			}
-			_items.insert(_items.end(), std::ranges::begin(range), std::ranges::end(range));
-			std::ranges::sort(_items, _comparer);
+			
+			auto begin = std::ranges::begin(range);
+			auto end = std::ranges::end(range);
+
+			if constexpr(std::is_rvalue_reference_v<TRange>)
+			{
+				_items.insert(_items.end(),
+							  std::make_move_iterator(begin),
+							  std::make_move_iterator(end));
+			}
+			else
+			{
+				_items.insert(_items.end(), begin, end);
+			}
+
+			Sort();
 		}
 
 		//! @brief Gets the number of elements
@@ -128,7 +144,7 @@ namespace Sgl
 		void SetElementAt(size_t index, const T& value)
 		{
 			_items[index] = value;
-			std::ranges::sort(_items, _comparer);
+			Sort();
 		}
 
 		//! @brief Replaces the element at the specified index with a new value and re-sorts the vector
@@ -136,8 +152,8 @@ namespace Sgl
 		//! @param value The new value for the element
 		void SetElementAt(size_t index, T&& value)
 		{
-			_items[index] = std::forward<T>(value);
-			std::ranges::sort(_items, _comparer);
+			_items[index] = std::move(value);
+			Sort();
 		}
 
 		//! @brief Returns an iterator to the first element that is not less than the given item
@@ -194,14 +210,20 @@ namespace Sgl
 		SortedVector& operator=(std::initializer_list<T> items)
 		{
 			_items = items;
-			std::ranges::sort(_items, _comparer);
+			Sort();
 			return *this;
 		}
 
 		SortedVector& operator=(const SortedVector&) = default;
 		SortedVector& operator=(SortedVector&&) noexcept = default;
 
-	protected:
+	private:
+		void Sort()
+		{
+			std::ranges::sort(_items, _comparer);
+		}
+
+	private:
 		std::vector<T> _items;
 		[[no_unique_address]] TComparer _comparer;
 	};

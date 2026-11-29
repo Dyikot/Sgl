@@ -75,7 +75,7 @@ namespace Sgl
 
 		//! @brief Constructs a delegate with the specified callable object
 		//! @param func The callable object to wrap
-		template<typename TFunc> requires !std::same_as<std::decay_t<TFunc>, Delegate>
+		template<typename TFunc> requires (!std::same_as<std::decay_t<TFunc>, Delegate>)
 		Delegate(TFunc&& func):
 			_callable(new Callable<std::decay_t<TFunc>>(std::forward<TFunc>(func)))
 		{}
@@ -135,7 +135,7 @@ namespace Sgl
 
 		//! @brief Assignment operator for callable objects
 		//! @param func The callable object to assign
-		template<typename TFunc> requires !std::same_as<std::decay_t<TFunc>, Delegate>
+		template<typename TFunc> requires (!std::same_as<std::decay_t<TFunc>, Delegate>)
 		Delegate& operator=(TFunc&& func)
 		{
 			delete _callable;
