@@ -7,308 +7,308 @@
 
 namespace Sgl::UIElements
 {
-	namespace
-	{
-		class ScrollContentPresenter : public ContentUIElement
-		{
-		public:
-			ScrollContentPresenter(ScrollInfo& scrollInfo):
-				_scrollInfo(scrollInfo)
-			{
-				SetName("ScrollContentPresenter");
-				SetClipToBounds(true);
-			}
+    namespace
+    {
+        class ScrollContentPresenter : public ContentUIElement
+        {
+        public:
+            ScrollContentPresenter(ScrollInfo& scrollInfo):
+                _scrollInfo(scrollInfo)
+            {
+                SetName("ScrollContentPresenter");
+                SetClipToBounds(true);
+            }
 
-		protected:
-			void ArrangeContent(FRect rect) override
-			{
-				rect.x -= _scrollInfo.HorizontalOffset;
-				rect.y -= _scrollInfo.VerticalOffset;
-				rect.w = std::max(rect.w, _scrollInfo.Extent.Width);
-				rect.h = std::max(rect.h, _scrollInfo.Extent.Height);
-				ContentUIElement::ArrangeContent(rect);
-			}
-		private:
-			ScrollInfo& _scrollInfo;
-		};
-	}
+        protected:
+            void ArrangeContent(FRect rect) override
+            {
+                rect.x -= _scrollInfo.HorizontalOffset;
+                rect.y -= _scrollInfo.VerticalOffset;
+                rect.w = std::max(rect.w, _scrollInfo.Extent.Width);
+                rect.h = std::max(rect.h, _scrollInfo.Extent.Height);
+                ContentUIElement::ArrangeContent(rect);
+            }
+        private:
+            ScrollInfo& _scrollInfo;
+        };
+    }
 
-	ScrollableView::ScrollableView()
-	{
-		SetName("ScrollableView");
-		SetIsFocusable(true);
-		BuildTemplate();
+    ScrollableView::ScrollableView()
+    {
+        SetName("ScrollableView");
+        SetIsFocusable(true);
+        BuildTemplate();
 
-		ScrollMeasured += [this](ScrollableView& sender, EventArgs e)
-		{
-			auto extent = sender.GetExtent();
-			auto viewport = sender.GetViewport();
-			auto maxVerticalOffset = sender.GetMaxVerticalOffset();
-			auto maxHorizontalOffset = sender.GetMaxHorizontalOffset();
+        ScrollMeasured += [this](ScrollableView& sender, EventArgs e)
+        {
+            auto extent = sender.GetExtent();
+            auto viewport = sender.GetViewport();
+            auto maxVerticalOffset = sender.GetMaxVerticalOffset();
+            auto maxHorizontalOffset = sender.GetMaxHorizontalOffset();
 
-			_verticalScrollBar->SetViewportSize(viewport.Height / extent.Height);
-			_verticalScrollBar->SetMaxValue(maxVerticalOffset);
+            _verticalScrollBar->SetViewportSize(viewport.Height / extent.Height);
+            _verticalScrollBar->SetMaxValue(maxVerticalOffset);
 
-			_horizontalScrollBar->SetViewportSize(viewport.Width / extent.Width);
-			_horizontalScrollBar->SetMaxValue(maxHorizontalOffset);
-		};
+            _horizontalScrollBar->SetViewportSize(viewport.Width / extent.Width);
+            _horizontalScrollBar->SetMaxValue(maxHorizontalOffset);
+        };
 
-		ScrollChanged += [this](ScrollableView& sender, EventArgs e)
-		{
-			auto verticalOffset = sender.GetVerticalOffset();
-			auto horizontalOffset = sender.GetHorizontalOffset();
+        ScrollChanged += [this](ScrollableView& sender, EventArgs e)
+        {
+            auto verticalOffset = sender.GetVerticalOffset();
+            auto horizontalOffset = sender.GetHorizontalOffset();
 
-			_verticalScrollBar->SetValue(verticalOffset);
-			_horizontalScrollBar->SetValue(horizontalOffset);
-		};
-	}
+            _verticalScrollBar->SetValue(verticalOffset);
+            _horizontalScrollBar->SetValue(horizontalOffset);
+        };
+    }
 
-	void ScrollableView::SetContent(const Ref<ObservableObject>& value)
-	{
-		_content->SetContent(value);
-	}
+    void ScrollableView::SetContent(const Ref<ObservableObject>& value)
+    {
+        _content->SetContent(value);
+    }
 
-	const Ref<ObservableObject>& ScrollableView::GetContent() const
-	{
-		return _content->GetContent();
-	}
+    const Ref<ObservableObject>& ScrollableView::GetContent() const
+    {
+        return _content->GetContent();
+    }
 
-	void ScrollableView::SetContentTemplate(const Ref<IDataTemplate>& value)
-	{
-		_content->SetContentTemplate(value);
-	}
+    void ScrollableView::SetContentTemplate(const Ref<IDataTemplate>& value)
+    {
+        _content->SetContentTemplate(value);
+    }
 
-	const Ref<IDataTemplate>& ScrollableView::GetContentTemplate() const
-	{
-		return _content->GetContentTemplate();
-	}
+    const Ref<IDataTemplate>& ScrollableView::GetContentTemplate() const
+    {
+        return _content->GetContentTemplate();
+    }
 
-	void ScrollableView::SetScrollStep(float value)
-	{
-		_scrollStep = std::max(1.0f, value);
-		SetProperty(ScrollStepProperty, _scrollStep, value, _ScrollStepSource);
-	}
+    void ScrollableView::SetScrollStep(float value)
+    {
+        _scrollStep = std::max(1.0f, value);
+        SetProperty(ScrollStepProperty, _scrollStep, value, _ScrollStepSource);
+    }
 
-	void ScrollableView::SetHorizontalOffset(float value)
-	{
-		value = std::clamp(value, 0.0f, _scrollInfo.MaxHorizontalOffset);
+    void ScrollableView::SetHorizontalOffset(float value)
+    {
+        value = std::clamp(value, 0.0f, _scrollInfo.MaxHorizontalOffset);
 
-		if(_scrollInfo.HorizontalOffset != value)
-		{
-			_scrollInfo.HorizontalOffset = value;
-			InvalidateArrange();
-			ScrollChanged.Invoke(*this);
-		}
-	}
+        if(_scrollInfo.HorizontalOffset != value)
+        {
+            _scrollInfo.HorizontalOffset = value;
+            InvalidateArrange();
+            ScrollChanged.Invoke(*this);
+        }
+    }
 
-	void ScrollableView::SetVerticalOffset(float value)
-	{
-		value = std::clamp(value, 0.0f, _scrollInfo.MaxVerticalOffset);
+    void ScrollableView::SetVerticalOffset(float value)
+    {
+        value = std::clamp(value, 0.0f, _scrollInfo.MaxVerticalOffset);
 
-		if(_scrollInfo.VerticalOffset != value)
-		{
-			_scrollInfo.VerticalOffset = value;
-			InvalidateArrange();
-			ScrollChanged.Invoke(*this);
-		}
-	}
+        if(_scrollInfo.VerticalOffset != value)
+        {
+            _scrollInfo.VerticalOffset = value;
+            InvalidateArrange();
+            ScrollChanged.Invoke(*this);
+        }
+    }
 
-	void ScrollableView::LineUp() 
-	{
-		SetVerticalOffset(_scrollInfo.VerticalOffset - _scrollStep);
-	}
+    void ScrollableView::LineUp() 
+    {
+        SetVerticalOffset(_scrollInfo.VerticalOffset - _scrollStep);
+    }
 
-	void ScrollableView::LineDown()
-	{
-		SetVerticalOffset(_scrollInfo.VerticalOffset + _scrollStep);
-	}
+    void ScrollableView::LineDown()
+    {
+        SetVerticalOffset(_scrollInfo.VerticalOffset + _scrollStep);
+    }
 
-	void ScrollableView::LineLeft()
-	{
-		SetHorizontalOffset(_scrollInfo.HorizontalOffset - _scrollStep);
-	}
+    void ScrollableView::LineLeft()
+    {
+        SetHorizontalOffset(_scrollInfo.HorizontalOffset - _scrollStep);
+    }
 
-	void ScrollableView::LineRight()
-	{
-		SetHorizontalOffset(_scrollInfo.HorizontalOffset + _scrollStep);
-	}
+    void ScrollableView::LineRight()
+    {
+        SetHorizontalOffset(_scrollInfo.HorizontalOffset + _scrollStep);
+    }
 
-	void ScrollableView::ScrollToTop()
-	{
-		SetVerticalOffset(0);
-	}
+    void ScrollableView::ScrollToTop()
+    {
+        SetVerticalOffset(0);
+    }
 
-	void ScrollableView::ScrollToBottom()
-	{
-		SetVerticalOffset(_scrollInfo.MaxVerticalOffset);
-	}
+    void ScrollableView::ScrollToBottom()
+    {
+        SetVerticalOffset(_scrollInfo.MaxVerticalOffset);
+    }
 
-	void ScrollableView::ScrollToLeft()
-	{
-		SetHorizontalOffset(0);
-	}
+    void ScrollableView::ScrollToLeft()
+    {
+        SetHorizontalOffset(0);
+    }
 
-	void ScrollableView::ScrollToRight()
-	{
-		SetHorizontalOffset(_scrollInfo.MaxHorizontalOffset);
-	}
+    void ScrollableView::ScrollToRight()
+    {
+        SetHorizontalOffset(_scrollInfo.MaxHorizontalOffset);
+    }
 
-	void ScrollableView::OnKeyDown(KeyEventArgs& e)
-	{
-		UIElement::OnKeyDown(e);
+    void ScrollableView::OnKeyDown(KeyEventArgs& e)
+    {
+        UIElement::OnKeyDown(e);
 
-		switch(e.Key)
-		{
-			case KeyCodes::Home:  
-				ScrollToTop(); 
-				break;
+        switch(e.Key)
+        {
+            case KeyCodes::Home:  
+                ScrollToTop(); 
+                break;
 
-			case KeyCodes::End:
-				ScrollToBottom(); 
-				break;
+            case KeyCodes::End:
+                ScrollToBottom(); 
+                break;
 
-			case KeyCodes::Right:
-				LineRight();
-				break;
+            case KeyCodes::Right:
+                LineRight();
+                break;
 
-			case KeyCodes::Left:
-				LineLeft();
-				break;
+            case KeyCodes::Left:
+                LineLeft();
+                break;
 
-			case KeyCodes::Down:
-				LineDown();
-				break;
+            case KeyCodes::Down:
+                LineDown();
+                break;
 
-			case KeyCodes::Up:
-				LineUp();
-				break;
+            case KeyCodes::Up:
+                LineUp();
+                break;
 
-			default:
-				break;
-		}
-	}
+            default:
+                break;
+        }
+    }
 
-	void ScrollableView::OnMouseWheelChanged(MouseWheelEventArgs& e)
-	{
-		UIElement::OnMouseWheelChanged(e);
+    void ScrollableView::OnMouseWheelChanged(MouseWheelEventArgs& e)
+    {
+        UIElement::OnMouseWheelChanged(e);
 
-		switch(e.Direction)
-		{
-			case MouseWheelDirection::Normal:
-				SetVerticalOffset(_scrollInfo.VerticalOffset - e.ScrolledByY * _scrollStep);
-				break;
+        switch(e.Direction)
+        {
+            case MouseWheelDirection::Normal:
+                SetVerticalOffset(_scrollInfo.VerticalOffset - e.ScrolledByY * _scrollStep);
+                break;
 
-			case MouseWheelDirection::Flipped:
-				SetHorizontalOffset(_scrollInfo.HorizontalOffset - e.ScrolledByX * _scrollStep);
-				break;
+            case MouseWheelDirection::Flipped:
+                SetHorizontalOffset(_scrollInfo.HorizontalOffset - e.ScrolledByX * _scrollStep);
+                break;
 
-			default:
-				break;
-		}
+            default:
+                break;
+        }
 
-		e.Handled = true;
-	}
+        e.Handled = true;
+    }
 
-	FSize ScrollableView::MeasureCore(FSize availableSize)
-	{
-		FSize desiredSize = UIElement::MeasureCore(availableSize);
+    FSize ScrollableView::MeasureCore(FSize availableSize)
+    {
+        FSize desiredSize = UIElement::MeasureCore(availableSize);
 
-		// Max offset calculation
-		auto verticalScrollBarWidth = _verticalScrollBar->GetDesiredSize().Width;
-		auto horizontalScrollBarHeight = _horizontalScrollBar->GetDesiredSize().Height;
+        // Max offset calculation
+        auto verticalScrollBarWidth = _verticalScrollBar->GetDesiredSize().Width;
+        auto horizontalScrollBarHeight = _horizontalScrollBar->GetDesiredSize().Height;
 
-		FSize viewport =
-		{
-			.Width = std::min(desiredSize.Width, availableSize.Width) - verticalScrollBarWidth,
-			.Height = std::min(desiredSize.Height, availableSize.Height) - horizontalScrollBarHeight
-		};
+        FSize viewport =
+        {
+            .Width = std::min(desiredSize.Width, availableSize.Width) - verticalScrollBarWidth,
+            .Height = std::min(desiredSize.Height, availableSize.Height) - horizontalScrollBarHeight
+        };
 
-		FSize extent = _content->GetDesiredSize();
+        FSize extent = _content->GetDesiredSize();
 
-		auto dx = extent.Width - viewport.Width;
-		auto dy = extent.Height - viewport.Height;
+        auto dx = extent.Width - viewport.Width;
+        auto dy = extent.Height - viewport.Height;
 
-		_scrollInfo.Viewport = viewport;
-		_scrollInfo.Extent = extent;
-		_scrollInfo.MaxHorizontalOffset = dy > 0.0f ? dx : std::max(0.0f, dx - verticalScrollBarWidth);
-		_scrollInfo.MaxVerticalOffset = dx > 0.0f ? dy : std::max(0.0f, dy - horizontalScrollBarHeight);
+        _scrollInfo.Viewport = viewport;
+        _scrollInfo.Extent = extent;
+        _scrollInfo.MaxHorizontalOffset = dy > 0.0f ? dx : std::max(0.0f, dx - verticalScrollBarWidth);
+        _scrollInfo.MaxVerticalOffset = dx > 0.0f ? dy : std::max(0.0f, dy - horizontalScrollBarHeight);
 
-		ScrollMeasured.Invoke(*this);
+        ScrollMeasured.Invoke(*this);
 
-		return desiredSize;
-	}
+        return desiredSize;
+    }
 
-	FSize ScrollableView::MeasureContent(FSize availableSize)
-	{
-		for(auto& child : GetChildren())
-		{
-			child->Measure(availableSize);
-		}
+    FSize ScrollableView::MeasureContent(FSize availableSize)
+    {
+        for(auto& child : GetChildren())
+        {
+            child->Measure(availableSize);
+        }
 
-		FSize size {};
-		size.Width += _verticalScrollBar->GetDesiredSize().Width;
-		size.Height += _horizontalScrollBar->GetDesiredSize().Height;
-		size += _content->GetDesiredSize();
+        FSize size {};
+        size.Width += _verticalScrollBar->GetDesiredSize().Width;
+        size.Height += _horizontalScrollBar->GetDesiredSize().Height;
+        size += _content->GetDesiredSize();
 
-		return size;
-	}
+        return size;
+    }
 
-	void ScrollableView::ArrangeContent(FRect rect)
-	{
-		FRect remainingRect = rect;
+    void ScrollableView::ArrangeContent(FRect rect)
+    {
+        FRect remainingRect = rect;
 
-		auto verticalScrollBarWidth = _verticalScrollBar->GetDesiredSize().Width;
-		auto horizontalScrollBarHeight = _horizontalScrollBar->GetDesiredSize().Height;		
+        auto verticalScrollBarWidth = _verticalScrollBar->GetDesiredSize().Width;
+        auto horizontalScrollBarHeight = _horizontalScrollBar->GetDesiredSize().Height;		
 
-		// Vertical ScrollBar
-		float width = _scrollInfo.MaxVerticalOffset > 0.0f ? std::min(verticalScrollBarWidth, remainingRect.w) : 0.0f;
-		_verticalScrollBar->Arrange({
-			.x = remainingRect.x + remainingRect.w - width,
-			.y = remainingRect.y,
-			.w = width,
-			.h = remainingRect.h
-		});
+        // Vertical ScrollBar
+        float width = _scrollInfo.MaxVerticalOffset > 0.0f ? std::min(verticalScrollBarWidth, remainingRect.w) : 0.0f;
+        _verticalScrollBar->Arrange({
+            .x = remainingRect.x + remainingRect.w - width,
+            .y = remainingRect.y,
+            .w = width,
+            .h = remainingRect.h
+        });
 
-		remainingRect.w -= width;
+        remainingRect.w -= width;
 
-		// Horizontal ScrollBar
-		float height = _scrollInfo.MaxHorizontalOffset > 0.0f ? std::min(horizontalScrollBarHeight, remainingRect.h) : 0.0f;
-		_horizontalScrollBar->Arrange({
-			.x = remainingRect.x,
-			.y = remainingRect.y + remainingRect.h - height,
-			.w = remainingRect.w,
-			.h = height
-		});
+        // Horizontal ScrollBar
+        float height = _scrollInfo.MaxHorizontalOffset > 0.0f ? std::min(horizontalScrollBarHeight, remainingRect.h) : 0.0f;
+        _horizontalScrollBar->Arrange({
+            .x = remainingRect.x,
+            .y = remainingRect.y + remainingRect.h - height,
+            .w = remainingRect.w,
+            .h = height
+        });
 
-		remainingRect.h -= height;
+        remainingRect.h -= height;
 
-		// Content
-		_content->Arrange(remainingRect);
-	}
+        // Content
+        _content->Arrange(remainingRect);
+    }
 
-	void ScrollableView::BuildTemplate()
-	{
-		_verticalScrollBar = New<ScrollBar>();
-		_verticalScrollBar->SetName("VerticalScrollBar");
-		_verticalScrollBar->SetOrientation(Orientation::Vertical);
-		_verticalScrollBar->ValueChanged += [this](RangeBase& sender, float value)
-		{
-			SetVerticalOffset(value);
-		};
+    void ScrollableView::BuildTemplate()
+    {
+        _verticalScrollBar = New<ScrollBar>();
+        _verticalScrollBar->SetName("VerticalScrollBar");
+        _verticalScrollBar->SetOrientation(Orientation::Vertical);
+        _verticalScrollBar->ValueChanged += [this](RangeBase& sender, float value)
+        {
+            SetVerticalOffset(value);
+        };
 
-		_horizontalScrollBar = New<ScrollBar>();
-		_horizontalScrollBar->SetName("HorizontalScrollBar");
-		_horizontalScrollBar->SetOrientation(Orientation::Horizontal);
-		_horizontalScrollBar->ValueChanged += [this](RangeBase& sender, float value)
-		{
-			SetHorizontalOffset(value);
-		};
+        _horizontalScrollBar = New<ScrollBar>();
+        _horizontalScrollBar->SetName("HorizontalScrollBar");
+        _horizontalScrollBar->SetOrientation(Orientation::Horizontal);
+        _horizontalScrollBar->ValueChanged += [this](RangeBase& sender, float value)
+        {
+            SetHorizontalOffset(value);
+        };
 
-		_content = New<ScrollContentPresenter>(_scrollInfo);
+        _content = New<ScrollContentPresenter>(_scrollInfo);
 
-		AddChild(_verticalScrollBar);
-		AddChild(_horizontalScrollBar);
-		AddChild(_content);
-	}
+        AddChild(_verticalScrollBar);
+        AddChild(_horizontalScrollBar);
+        AddChild(_content);
+    }
 }
 

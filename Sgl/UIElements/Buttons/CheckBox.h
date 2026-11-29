@@ -4,19 +4,19 @@
 
 namespace Sgl::UIElements
 {
-	class CheckBox : public ToggleButton
-	{
-	public:
-		CheckBox();
-	protected:
-		Ref<Style> CreateDefaultStyle() const override;
-	};
+    class CheckBox : public ToggleButton
+    {
+    public:
+        CheckBox();
+    protected:
+        Ref<Style> CreateDefaultStyle() const override;
+    };
 
-	class CheckBoxStyle : public ToggleButtonStyle
-	{
-	public:
-		void OnBase(StyleContext& context) override;
-	protected:
-		void OnChecked(StyleContext& context) override;
-	};
+    class CheckBoxStyle : public ToggleButtonStyle
+    {
+    public:
+        void OnBase(StyleContext& context) override;
+    protected:
+        void OnChecked(StyleContext& context) override;
+    };
 }

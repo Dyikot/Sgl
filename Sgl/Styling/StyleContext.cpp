@@ -3,18 +3,18 @@
 
 namespace Sgl
 {
-	StyleContext::StyleContext(Styleable& target):
-		_target(target)
-	{
-	}
+    StyleContext::StyleContext(Styleable& target):
+        _target(target)
+    {
+    }
 
-	Color StyleContext::GetColor(const std::string& key) const
-	{
-		return App->Resources.GetColor(key);
-	}
+    Color StyleContext::GetColor(const std::string& key) const
+    {
+        return App->Resources.GetColor(key);
+    }
 
-	Brush StyleContext::GetBrush(const std::string& key) const
-	{
-		return App->Resources.GetBrush(key);
-	}
+    Brush StyleContext::GetBrush(const std::string& key) const
+    {
+        return App->Resources.GetBrush(key);
+    }
 }

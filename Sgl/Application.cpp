@@ -42,9 +42,9 @@ namespace Sgl
         constexpr uint32_t SDL_EVENT_SHUTDOWN = 0x8000;
     }
 
-	Application::Application() noexcept
-	{
-		_current = this;
+    Application::Application() noexcept
+    {
+        _current = this;
 
         if(!SDL_Init(SDL_INIT_VIDEO))
         {
@@ -66,17 +66,17 @@ namespace Sgl
         SDL_RegisterEvents(1);
         SetThemeVariant(ThemeVariant::System);
         RegisterDefaultServices();
-	}
+    }
 
-	Application::~Application()
-	{        
+    Application::~Application()
+    {        
         MainWindow = nullptr;
         delete _services;
         _current = nullptr;
         MIX_Quit();
-		TTF_Quit();
-		SDL_Quit();
-	}
+        TTF_Quit();
+        SDL_Quit();
+    }
 
     void Application::SetThemeVariant(ThemeVariant value)
     {
@@ -139,30 +139,30 @@ namespace Sgl
     }
 
     void Application::Run()
-	{		
-		if(_isRunning)
-		{
+    {		
+        if(_isRunning)
+        {
             Logging::LogWarning("Application already running");
-			return;
-		}        
+            return;
+        }        
 
-		OnStarted();
+        OnStarted();
 
-		while(_isRunning)
-		{
+        while(_isRunning)
+        {
             uint64_t start = SDL_GetPerformanceCounter();
 
-			HandleInputEvents();
+            HandleInputEvents();
             UIThread.Process();
 
             for(auto window : _activeWindows)
             {
-			    window->Process();
+                window->Process();
             }
 
             for(auto window : _activeWindows)
             {
-			    window->RenderCore();
+                window->RenderCore();
             }              
             
             double elapsedMs = ToMilliseconds(SDL_GetPerformanceCounter() - start);
@@ -174,36 +174,36 @@ namespace Sgl
             }
 
             //LogFps();
-		}
-		
-		OnStopped();
-	}
+        }
+        
+        OnStopped();
+    }
 
-	void Application::Shutdown()
-	{
+    void Application::Shutdown()
+    {
         if(!_isRunning)
         {
             return;
         }
 
         PushSDLUserEvent(SDL_EVENT_SHUTDOWN);
-	}
+    }
 
-	void Application::OnStarted()
-	{
+    void Application::OnStarted()
+    {
         _isRunning = true;
-		Started.Invoke(*this);
+        Started.Invoke(*this);
 
         if(MainWindow)
         {
             MainWindow->Show();            
         }
-	}
+    }
 
-	void Application::OnStopped()
-	{
-		Stopped.Invoke(*this);
-	}
+    void Application::OnStopped()
+    {
+        Stopped.Invoke(*this);
+    }
 
     void Application::OnThemeVariantChanged()
     {
@@ -229,10 +229,10 @@ namespace Sgl
     }
 
     void Application::HandleInputEvents()
-	{
+    {
         SDL_Event e;
-		while(SDL_PollEvent(&e))
-		{
+        while(SDL_PollEvent(&e))
+        {
             switch(e.type)
             {    
                 case SDL_EVENT_MOUSE_MOTION:
@@ -547,8 +547,8 @@ namespace Sgl
                 default:
                     break;
             }
-		}
-	}
+        }
+    }
 
     void Application::RegisterDefaultServices()
     {

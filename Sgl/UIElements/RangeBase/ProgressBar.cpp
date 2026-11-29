@@ -3,32 +3,32 @@
 
 namespace Sgl::UIElements
 {
-	ProgressBar::ProgressBar()
-	{
-		SetName("ProgressBar");
-		BuildTemplate();
-	}
+    ProgressBar::ProgressBar()
+    {
+        SetName("ProgressBar");
+        BuildTemplate();
+    }
 
-	void ProgressBar::OnValueChanged(float value)
-	{
-		RangeBase::OnValueChanged(value);
-		_track->SetFillRatio(GetRelativeValue());
-	}
+    void ProgressBar::OnValueChanged(float value)
+    {
+        RangeBase::OnValueChanged(value);
+        _track->SetFillRatio(GetRelativeValue());
+    }
 
-	void ProgressBar::OnPropertyChanged(PropertyBase& property)
-	{
-		RangeBase::OnPropertyChanged(property);
+    void ProgressBar::OnPropertyChanged(PropertyBase& property)
+    {
+        RangeBase::OnPropertyChanged(property);
 
-		if(property == OrientationProperty)
-		{
-			ValueSourceScope scope(_track, ValueSource::Inheritance);
-			_track->SetOrientation(GetOrientation());
-		}
-	}
+        if(property == OrientationProperty)
+        {
+            ValueSourceScope scope(_track, ValueSource::Inheritance);
+            _track->SetOrientation(GetOrientation());
+        }
+    }
 
-	void ProgressBar::BuildTemplate()
-	{
-		_track = New<Track>();
-		AddChild(_track);
-	}
+    void ProgressBar::BuildTemplate()
+    {
+        _track = New<Track>();
+        AddChild(_track);
+    }
 }

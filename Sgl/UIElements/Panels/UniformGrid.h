@@ -4,40 +4,40 @@
 
 namespace Sgl::UIElements
 {
-	class UniformGrid : public Panel
-	{
-	public:
-		UniformGrid();
+    class UniformGrid : public Panel
+    {
+    public:
+        UniformGrid();
 
-		void SetRows(uint32_t value);
-		uint32_t GetRows() const { return _rows; }
+        void SetRows(uint32_t value);
+        uint32_t GetRows() const { return _rows; }
 
-		void SetColumns(uint32_t value);
-		uint32_t GetColumns() const { return _columns; }
+        void SetColumns(uint32_t value);
+        uint32_t GetColumns() const { return _columns; }
 
-		void SetRowSpacing(float value);
-		float GetRowSpacing() const { return _rowSpacing; }
+        void SetRowSpacing(float value);
+        float GetRowSpacing() const { return _rowSpacing; }
 
-		void SetColumnSpacing(float value);
-		float GetColumnSpacing() const { return _columnSpacing; }
+        void SetColumnSpacing(float value);
+        float GetColumnSpacing() const { return _columnSpacing; }
 
-		static inline StyleableProperty RowsProperty { &SetRows, &GetRows };
-		static inline StyleableProperty ColumnsProperty { &SetColumns, &GetColumns };
-		static inline StyleableProperty RowSpacingProperty { &SetRowSpacing, &GetRowSpacing };
-		static inline StyleableProperty ColumnSpacingProperty { &SetColumnSpacing, &GetColumnSpacing };
-	protected:
-		void OnPropertyChanged(PropertyBase& property) override;
-		FSize MeasureContent(FSize availableSize) override;
-		void ArrangeContent(FRect rect) override;
-	private:
-		uint32_t _rows = 0;
-		uint32_t _columns = 0;
-		float _rowSpacing = 0;
-		float _columnSpacing = 0;
+        static inline StyleableProperty RowsProperty { &SetRows, &GetRows };
+        static inline StyleableProperty ColumnsProperty { &SetColumns, &GetColumns };
+        static inline StyleableProperty RowSpacingProperty { &SetRowSpacing, &GetRowSpacing };
+        static inline StyleableProperty ColumnSpacingProperty { &SetColumnSpacing, &GetColumnSpacing };
+    protected:
+        void OnPropertyChanged(PropertyBase& property) override;
+        FSize MeasureContent(FSize availableSize) override;
+        void ArrangeContent(FRect rect) override;
+    private:
+        uint32_t _rows = 0;
+        uint32_t _columns = 0;
+        float _rowSpacing = 0;
+        float _columnSpacing = 0;
 
-		ValueSource _rowsValueSource {};
-		ValueSource _columnsValueSource {};
-		ValueSource _rowSpacingValueSource {};
-		ValueSource _columnSpacingValueSource {};
-	};
+        ValueSource _rowsValueSource {};
+        ValueSource _columnsValueSource {};
+        ValueSource _rowSpacingValueSource {};
+        ValueSource _columnSpacingValueSource {};
+    };
 }

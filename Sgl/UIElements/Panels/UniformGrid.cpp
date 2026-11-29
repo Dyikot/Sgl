@@ -7,25 +7,25 @@ namespace Sgl::UIElements
         SetName("UniformGrid");
     }
 
-	void UniformGrid::SetRows(uint32_t value)
-	{
+    void UniformGrid::SetRows(uint32_t value)
+    {
         SetProperty(RowsProperty, _rows, value, _rowsValueSource);
-	}
+    }
 
-	void UniformGrid::SetColumns(uint32_t value)
-	{
+    void UniformGrid::SetColumns(uint32_t value)
+    {
         SetProperty(ColumnsProperty, _columns, value, _columnsValueSource);
-	}
+    }
 
-	void UniformGrid::SetRowSpacing(float value)
-	{
+    void UniformGrid::SetRowSpacing(float value)
+    {
         SetProperty(RowSpacingProperty, _rowSpacing, value, _rowSpacingValueSource);
-	}
+    }
 
-	void UniformGrid::SetColumnSpacing(float value)
-	{
+    void UniformGrid::SetColumnSpacing(float value)
+    {
         SetProperty(ColumnSpacingProperty, _columnSpacing, value, _columnSpacingValueSource);
-	}
+    }
 
     void UniformGrid::OnPropertyChanged(PropertyBase& property)
     {

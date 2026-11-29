@@ -2,60 +2,60 @@
 
 namespace Sgl::UIElements
 {
-	void ToggleButton::SetIsChecked(bool value)
-	{
-		SetProperty(IsCheckedProperty, _isChecked, value, _isCheckedSource);
-	}
+    void ToggleButton::SetIsChecked(bool value)
+    {
+        SetProperty(IsCheckedProperty, _isChecked, value, _isCheckedSource);
+    }
 
-	void ToggleButton::OnPropertyChanged(PropertyBase& property)
-	{
-		Button::OnPropertyChanged(property);
+    void ToggleButton::OnPropertyChanged(PropertyBase& property)
+    {
+        Button::OnPropertyChanged(property);
 
-		if(property == IsCheckedProperty)
-		{
-			States.Set(OnChecked, _isChecked);
-			OnIsCheckedChanged();
-		}
-	}
+        if(property == IsCheckedProperty)
+        {
+            States.Set(OnChecked, _isChecked);
+            OnIsCheckedChanged();
+        }
+    }
 
-	Ref<Style> ToggleButton::CreateDefaultStyle() const
-	{
-		return New<ToggleButtonStyle>();
-	}
+    Ref<Style> ToggleButton::CreateDefaultStyle() const
+    {
+        return New<ToggleButtonStyle>();
+    }
 
-	void ToggleButton::OnClick()
-	{
-		Button::OnClick();
-		ToggleState();
-	}
+    void ToggleButton::OnClick()
+    {
+        Button::OnClick();
+        ToggleState();
+    }
 
-	void ToggleButton::ToggleState()
-	{
-		SetProperty(IsCheckedProperty, _isChecked, !_isChecked);
-	}
+    void ToggleButton::ToggleState()
+    {
+        SetProperty(IsCheckedProperty, _isChecked, !_isChecked);
+    }
 
-	void ToggleButton::Check()
-	{
-		SetProperty(IsCheckedProperty, _isChecked, true);
-	}
+    void ToggleButton::Check()
+    {
+        SetProperty(IsCheckedProperty, _isChecked, true);
+    }
 
-	void ToggleButton::Uncheck()
-	{
-		SetProperty(IsCheckedProperty, _isChecked, false);
-	}
+    void ToggleButton::Uncheck()
+    {
+        SetProperty(IsCheckedProperty, _isChecked, false);
+    }
 
-	void ToggleButton::OnIsCheckedChanged()
-	{
-		IsCheckedChanged.Invoke(*this);
-	}
+    void ToggleButton::OnIsCheckedChanged()
+    {
+        IsCheckedChanged.Invoke(*this);
+    }
 
-	void ToggleButtonStyle::OnState(StyleContext& context, const VisualStateSet& states)
-	{
-		ButtonStyle::OnState(context, states);
+    void ToggleButtonStyle::OnState(StyleContext& context, const VisualStateSet& states)
+    {
+        ButtonStyle::OnState(context, states);
 
-		if(states.Has(ToggleButton::OnChecked))
-		{
-			OnChecked(context);
-		}
-	}
+        if(states.Has(ToggleButton::OnChecked))
+        {
+            OnChecked(context);
+        }
+    }
 }

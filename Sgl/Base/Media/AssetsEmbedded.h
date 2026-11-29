@@ -4,15 +4,15 @@
 
 namespace Sgl
 {
-	enum class AssetId
-	{
-		CheckBox,
-		CheckBoxOutline,
-		RadioButton,
-		RadioButtonOutline,
-		SwitchButtonOff,
-		SwitchButtonOn
-	};
+    enum class AssetId
+    {
+        CheckBox,
+        CheckBoxOutline,
+        RadioButton,
+        RadioButtonOutline,
+        SwitchButtonOff,
+        SwitchButtonOn
+    };
 
-	std::span<const uint8_t> LoadEmbeddedAsset(AssetId asset);
+    std::span<const uint8_t> LoadEmbeddedAsset(AssetId asset);
 }
