@@ -59,6 +59,10 @@ namespace Sgl
         };
     }
 
+    UIElement::UIElement():
+        _children(*this)
+    {}
+
     void UIElement::SetTag(const Any& value)
     {
         SetProperty(TagProperty, _tag, value, _tagSource);
@@ -367,64 +371,7 @@ namespace Sgl
 
     void UIElement::AddChild(const Ref<UIElement>& child)
     {
-        _children.push_back(child);
-        AttachChild(child);
-    }
-
-    void UIElement::InsertChild(size_t index, const Ref<UIElement>& child)
-    {
-        _children.insert(_children.begin() + index, child);
-        AttachChild(child);
-    }
-
-    void UIElement::MoveChild(size_t oldIndex, size_t newIndex)
-    {
-        std::swap(_children[oldIndex], _children[newIndex]);
-        InvalidateArrange();
-    }
-
-    bool UIElement::RemoveChild(const Ref<UIElement>& child)
-    {
-        auto it = std::ranges::find(_children, child);
-
-        if(it == _children.end())
-        {
-            return false;
-        }
-
-        _children.erase(it);
-        DetachChild(child);
-        return true;
-    }
-
-    void UIElement::RemoveChildAt(size_t index)
-    {
-        DetachChild(_children.at(index));
-        _children.erase(_children.begin() + index);
-    }
-
-    void UIElement::SetChildAt(size_t index, const Ref<UIElement>& child)
-    {
-        Ref<UIElement> currentChild = _children.at(index);
-
-        if(currentChild == child)
-        {
-            return;
-        }
-
-        DetachChild(currentChild);
-        _children[index] = child;
-        AttachChild(child);
-    }
-
-    void UIElement::ClearChildren()
-    {
-        for(auto& child : _children)
-        {
-            DetachChild(child);
-        }
-
-        _children.clear();
+        _children.Add(child);
     }
 
     void UIElement::AttachChild(const Ref<UIElement>& child)
@@ -452,9 +399,15 @@ namespace Sgl
     RenderFragment UIElement::CreateBackgroundFragment(const Brush& background)
     {
         auto& textureFactory = GetVisualRoot()->GetTextureFactory();
-        return _cornersRadius > 0.0f
-            ? std::visit(RoundedBackgroundVisitor(_cornersRadius, &textureFactory), background)
-            : std::visit(BackgroundVisitor(&textureFactory), background);
+
+        if(_cornersRadius > 0.0f)
+        {
+            return std::visit(RoundedBackgroundVisitor(_cornersRadius, &textureFactory), background);
+        }
+        else
+        {
+            return std::visit(BackgroundVisitor(&textureFactory), background);
+        }
     }
 
     void UIElement::InvalidateBackground()
@@ -478,5 +431,64 @@ namespace Sgl
         {
             OnPressed(context);
         }
+    }
+
+    UIElementsCollection::UIElementsCollection(UIElement& owner):
+        _owner(owner)
+    {}
+
+    void UIElementsCollection::Move(size_t oldIndex, size_t newIndex)
+    {
+        std::swap(_items[oldIndex], _items[newIndex]);
+        _owner.InvalidateArrange();
+    }
+
+    Ref<UIElement> UIElementsCollection::FindByName(std::string_view name) const
+    {
+        for(auto& item : _items)
+        {
+            if(item->GetName() == name)
+            {
+                return item;
+            }
+        }
+
+        return nullptr;
+    }
+
+    void UIElementsCollection::ClearItems()
+    {
+        for(auto& child : _items)
+        {
+            _owner.DetachChild(child);
+        }
+
+        Collection::ClearItems();
+    }
+
+    void UIElementsCollection::InsertItem(size_t index, const Ref<UIElement>& item)
+    {
+        Collection::InsertItem(index, item);
+        _owner.AttachChild(item);
+    }
+
+    void UIElementsCollection::SetItem(size_t index, const Ref<UIElement>& item)
+    {
+        Ref<UIElement> current = _items.at(index);
+
+        if(current == item)
+        {
+            return;
+        }
+
+        _owner.DetachChild(current);
+        Collection::SetItem(index, item);
+        _owner.AttachChild(item);
+    }
+
+    void UIElementsCollection::RemoveItem(size_t index)
+    {
+        _owner.DetachChild(_items.at(index));
+        Collection::RemoveItem(index);
     }
 }

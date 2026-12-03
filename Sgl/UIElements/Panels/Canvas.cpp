@@ -83,7 +83,7 @@ namespace Sgl::UIElements
 
     FSize Canvas::MeasureContent(FSize availableSize)
     {
-        for(auto& child : Children)
+        for(auto& child : GetChildren())
         {
             child->Measure(availableSize);
         }
@@ -93,7 +93,7 @@ namespace Sgl::UIElements
 
     void Canvas::ArrangeContent(FRect rect)
     {
-        for(auto& child : Children)
+        for(auto& child : GetChildren())
         {
             int left = GetLeft(child);
             int top = GetTop(child);

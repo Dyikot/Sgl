@@ -29,7 +29,7 @@ namespace Sgl::UIElements
         void ArrangeContent(FRect rect) override;
     private:
         void CreateItems();
-        void OnItemsSourceChanged(IItemsSource& sender, const ItemsSourceChangedEventArgs& e);
+        void OnItemsSourceChanged(IItemsSource& sender, const CollectionChangedEventArgs& e);
     private:
         Ref<ContentUIElement> _presenter;
         Ref<IItemsSource> _source;

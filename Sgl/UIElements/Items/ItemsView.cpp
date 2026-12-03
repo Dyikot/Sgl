@@ -72,18 +72,19 @@ namespace Sgl::UIElements
             return;
         }
 
-        panel->Children.Clear();
+        auto& children = panel->GetChildren();
+        children.Clear();
                 
         for(size_t i = 0; i < _source->Count(); i++)
         {
             if(auto child = _source->Build(i))
             {
-                panel->Children.Add(child);
+                children.Add(child);
             }
         }
     }
 
-    void ItemsView::OnItemsSourceChanged(IItemsSource& sender, const ItemsSourceChangedEventArgs& e)
+    void ItemsView::OnItemsSourceChanged(IItemsSource& sender, const CollectionChangedEventArgs& e)
     {
         auto panel = GetItemsPanel();
 
@@ -99,7 +100,7 @@ namespace Sgl::UIElements
                 for(size_t i = 0; i < e.Count; i++)
                 {
                     auto index = e.Index + i;
-                    panel->Children.Insert(index, sender.Build(index));
+                    panel->GetChildren().Insert(index, sender.Build(index));
                 }
 
                 break;
@@ -110,7 +111,7 @@ namespace Sgl::UIElements
                 for(size_t i = 0; i < e.Count; i++)
                 {
                     auto index = e.Index + i;
-                    panel->Children.RemoveAt(index);
+                    panel->GetChildren().RemoveAt(index);
                 }
 
                 break;
@@ -121,7 +122,7 @@ namespace Sgl::UIElements
                 for(size_t i = 0; i < e.Count; i++)
                 {
                     auto index = e.Index + i;
-                    panel->Children.SetElementAt(index, sender.Build(index));
+                    panel->GetChildren().SetElementAt(index, sender.Build(index));
                 }
 
                 break;
@@ -129,7 +130,7 @@ namespace Sgl::UIElements
 
             case CollectionChangedAction::Move:
             {
-                panel->Children.Move(e.OldIndex, e.Index);
+                panel->GetChildren().Move(e.OldIndex, e.Index);
                 break;
             }
 

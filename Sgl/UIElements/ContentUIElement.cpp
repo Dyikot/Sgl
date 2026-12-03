@@ -90,9 +90,11 @@ namespace Sgl
 
     void ContentUIElement::UpdateChild()
     {
+        auto& children = GetChildren();
+
         if(_child)
         {
-            RemoveChild(_child);
+            children.Remove(_child);
         }
 
         if(!_content)
@@ -111,7 +113,7 @@ namespace Sgl
 
         if(_child)
         {
-            AddChild(_child);
+            children.Add(_child);
 
             ValueSourceScope scope(_child, ValueSource::Inheritance);
             _child->SetVerticalAlignment(_verticalContentAlignment);

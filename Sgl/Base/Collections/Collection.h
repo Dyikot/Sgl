@@ -116,6 +116,7 @@ namespace Sgl
                 RemoveItem(static_cast<size_t>(it - _items.begin()));
                 return true;
             }
+
             return false;
         }
 

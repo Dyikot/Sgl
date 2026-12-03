@@ -23,9 +23,11 @@ namespace Sgl::UIElements
             return;
         }
 
+        auto& children = GetChildren();
+
         if(_child)
         {
-            RemoveChild(_child);
+            children.Remove(_child);
         }
 
         _child = value;
@@ -33,7 +35,7 @@ namespace Sgl::UIElements
 
         if(_child)
         {
-            AddChild(_child);
+            children.Add(_child);
         }
 
         OnPropertyChanged(ChildProperty);

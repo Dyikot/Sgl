@@ -37,8 +37,9 @@ namespace Sgl::UIElements
     FSize WrapPanel::MeasureContent(FSize availableSize)
     {
         FSize size = {};
+        auto& children = GetChildren();
 
-        if(Children.Count() == 0)
+        if(children.IsEmpty())
         {
             return size;
         }
@@ -50,7 +51,7 @@ namespace Sgl::UIElements
             float totalWidth = 0;
             size_t visibleInColumn = 0;
 
-            for(auto& child : Children)
+            for(auto& child : children)
             {
                 if(!child->IsVisible())
                 {
@@ -96,7 +97,7 @@ namespace Sgl::UIElements
             float totalHeight = 0;
             size_t visibleInRow = 0;
 
-            for(auto& child : Children)
+            for(auto& child : children)
             {
                 if(!child->IsVisible())
                 {
@@ -141,7 +142,9 @@ namespace Sgl::UIElements
 
     void WrapPanel::ArrangeContent(FRect rect)
     {
-        if(Children.Count() == 0)
+        auto& children = GetChildren();
+
+        if(children.IsEmpty())
         {
             return;
         }
@@ -153,7 +156,7 @@ namespace Sgl::UIElements
             float columnHeight = 0;
             size_t visibleInLine = 0;
 
-            for(auto& child : Children)
+            for(auto& child : children)
             {
                 if(!child->IsVisible())
                 {
@@ -200,7 +203,7 @@ namespace Sgl::UIElements
             float rowHeight = 0;
             size_t visibleInRow = 0;
 
-            for(auto& child : Children)
+            for(auto& child : children)
             {
                 if(!child->IsVisible())
                 {

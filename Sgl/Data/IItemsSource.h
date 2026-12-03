@@ -12,24 +12,24 @@ namespace Sgl
         Add, Remove, Replace, Move, Reset
     };
 
-    struct ItemsSourceChangedEventArgs
+    struct CollectionChangedEventArgs
     {
         CollectionChangedAction Action;
         size_t Index;
         size_t Count;
         size_t OldIndex;
 
-        static ItemsSourceChangedEventArgs Added(size_t index, size_t count = 1);
-        static ItemsSourceChangedEventArgs Removed(size_t index, size_t count = 1);
-        static ItemsSourceChangedEventArgs Replaced(size_t index, size_t count = 1);
-        static ItemsSourceChangedEventArgs Moved(size_t oldIndex, size_t newIndex);
-        static ItemsSourceChangedEventArgs Reset();
+        static CollectionChangedEventArgs Added(size_t index, size_t count = 1);
+        static CollectionChangedEventArgs Removed(size_t index, size_t count = 1);
+        static CollectionChangedEventArgs Replaced(size_t index, size_t count = 1);
+        static CollectionChangedEventArgs Moved(size_t oldIndex, size_t newIndex);
+        static CollectionChangedEventArgs Reset();
     };
 
     class IItemsSource : public RefCounted
     {
     public:
-        using ChangedEventHandler = EventHandler<IItemsSource, const ItemsSourceChangedEventArgs&>;
+        using ChangedEventHandler = EventHandler<IItemsSource, const CollectionChangedEventArgs&>;
     public:
         Event<ChangedEventHandler> Changed;
 

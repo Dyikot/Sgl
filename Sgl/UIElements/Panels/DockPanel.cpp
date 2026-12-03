@@ -42,17 +42,19 @@ namespace Sgl::UIElements
 
     FSize DockPanel::MeasureContent(FSize availableSize)
     {
-        if(Children.Count() == 0)
+        auto& children = GetChildren();
+
+        if(children.Count() == 0)
         {
             return {};
         }
 
         FSize remainingSize = availableSize;
-        auto childrenCount = _lastChildFill ? Children.Count() - 1 : Children.Count();
+        auto childrenCount = _lastChildFill ? children.Count() - 1 : children.Count();
 
         for(size_t i = 0; i < childrenCount; i++)
         {
-            auto& child = Children[i];
+            auto& child = children[i];
 
             if(!child->IsVisible())
             {
@@ -84,7 +86,7 @@ namespace Sgl::UIElements
 
         if(_lastChildFill)
         {
-            auto& lastChild = Children.Back();
+            auto& lastChild = children.Back();
 
             if(lastChild->IsVisible())
             {
@@ -100,17 +102,19 @@ namespace Sgl::UIElements
 
     void DockPanel::ArrangeContent(FRect rect)
     {
-        if(Children.Count() == 0)
+        auto& children = GetChildren();
+
+        if(children.Count() == 0)
         {
             return;
         }
         
         auto remainingRect = rect;
-        auto childrenCount = _lastChildFill ? Children.Count() - 1 : Children.Count();
+        auto childrenCount = _lastChildFill ? children.Count() - 1 : children.Count();
 
         for(size_t i = 0; i < childrenCount; i++)
         {
-            auto& child = Children[i];
+            auto& child = children[i];
             
             if(!child->IsVisible())
             {
@@ -186,13 +190,13 @@ namespace Sgl::UIElements
 
         if(_lastChildFill)
         {
-            auto& lastChild = Children.Back();
+            auto& lastChild = children.Back();
 
             lastChild->Arrange({
-                    .x = remainingRect.x,
-                    .y = remainingRect.y,
-                    .w = remainingRect.w,
-                    .h = remainingRect.h
+                .x = remainingRect.x,
+                .y = remainingRect.y,
+                .w = remainingRect.w,
+                .h = remainingRect.h
             });
         }
     }

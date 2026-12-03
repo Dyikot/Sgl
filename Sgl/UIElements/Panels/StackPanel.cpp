@@ -30,17 +30,18 @@ namespace Sgl::UIElements
     FSize StackPanel::MeasureContent(FSize availableSize)
     {
         FSize size = {};
+        auto& children = GetChildren();
 
-        if(Children.Count() == 0)
+        if(children.IsEmpty())
         {
             return size;
         }
 
-        size_t visibleChildren = Children.Count();
+        size_t visibleChildren = children.Count();
 
         if(_orientation == Orientation::Vertical)
         {
-            for(auto& child : Children)
+            for(auto& child : children)
             {
                 if(!child->IsVisible())
                 {
@@ -61,7 +62,7 @@ namespace Sgl::UIElements
         }
         else
         {
-            for(auto& child : Children)
+            for(auto& child : children)
             {
                 if(!child->IsVisible())
                 {
@@ -87,12 +88,13 @@ namespace Sgl::UIElements
     void StackPanel::ArrangeContent(FRect rect)
     {
         float spacing = _spacing;
+        auto& children = GetChildren();
 
         if(_orientation == Orientation::Vertical)
         {
             float totalHeight = 0;
 
-            for(auto& child : Children)
+            for(auto& child : children)
             {
                 auto [_, height] = child->GetDesiredSize();
                 spacing = child->IsVisible() ? _spacing : 0.f;
@@ -110,7 +112,7 @@ namespace Sgl::UIElements
         {
             float totalWidth = 0;
 
-            for(auto& child : Children)
+            for(auto& child : children)
             {
                 auto [width, _] = child->GetDesiredSize();
                 spacing = child->IsVisible() ? _spacing : 0.f;

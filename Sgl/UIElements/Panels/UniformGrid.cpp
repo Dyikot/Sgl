@@ -43,9 +43,10 @@ namespace Sgl::UIElements
     FSize UniformGrid::MeasureContent(FSize availableSize)
     {
         FSize size = {};
+        auto& children = GetChildren();
 
         size_t visibleChildren = 0;
-        for(const auto& child : Children)
+        for(const auto& child : children)
         {
             if(child->IsVisible())
             {
@@ -91,7 +92,7 @@ namespace Sgl::UIElements
         };
 
         FSize maxDesiredSize = cellSize;
-        for(const auto& child : Children)
+        for(const auto& child : children)
         {
             if(!child->IsVisible())
             {
@@ -118,8 +119,10 @@ namespace Sgl::UIElements
 
     void UniformGrid::ArrangeContent(FRect rect)
     {
+        auto& children = GetChildren();
+
         size_t visibleChildren = 0;
-        for(const auto& child : Children)
+        for(const auto& child : children)
         {
             if(child->IsVisible())
             {
@@ -166,7 +169,7 @@ namespace Sgl::UIElements
 
         uint32_t index = 0;
         uint32_t cellCount = rows * columns;
-        for(const auto& child : Children)
+        for(const auto& child : children)
         {
             if(!child->IsVisible())
             {

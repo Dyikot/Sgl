@@ -187,7 +187,7 @@ namespace Sgl::UIElements
         // Mearuse children and save desired width/height
         std::vector<float> desiredHeight(rows);
         std::vector<float> desiredWidth(columns);
-        for(auto& child : Children)
+        for(auto& child : GetChildren())
         {
             auto& [column, row, columnSpan, rowShan] = child->GetLayoutContext<Context>();
 
@@ -346,7 +346,7 @@ namespace Sgl::UIElements
         }
 
         // Arrange children
-        for(auto& child : Children)
+        for(auto& child : GetChildren())
         {
             auto [column, row, columnSpan, rowSpan] = child->GetLayoutContext<Context>();
 

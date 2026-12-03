@@ -4,10 +4,31 @@
 #include "../Input/MouseAndKeyEventArgs.h"
 #include "../Layout/Layoutable.h"
 #include "../Styling/StyleContext.h"
+#include "../Base/Collections/Collection.h"
 
 namespace Sgl
 {
     class Window;
+    class UIElement;
+
+    class UIElementsCollection : public Collection<Ref<UIElement>>
+    {
+    public:
+        UIElementsCollection(UIElement& owner);
+        UIElementsCollection(const UIElementsCollection&) = delete;
+        UIElementsCollection(UIElementsCollection&&) = delete;
+
+        void Move(size_t oldIndex, size_t newIndex);
+        Ref<UIElement> FindByName(std::string_view name) const;
+
+    protected:
+        void ClearItems() override;
+        void InsertItem(size_t index, const Ref<UIElement>& item) override;
+        void SetItem(size_t index, const Ref<UIElement>& item) override;
+        void RemoveItem(size_t index) override;
+    private:
+        UIElement& _owner;
+    };
 
     class UIElement : public Layoutable
     {
@@ -18,7 +39,7 @@ namespace Sgl
         using MouseClickEventHandler = EventHandler<UIElement, MouseClickEventArgs&>;
         using MouseWheelEventHandler = EventHandler<UIElement, MouseWheelEventArgs&>;
     public:
-        UIElement() = default;
+        UIElement();
 
         Event<KeyEventHandler> KeyUp;
         Event<KeyEventHandler> KeyDown;
@@ -86,14 +107,9 @@ namespace Sgl
         virtual void OnLostFocus(EventArgs e);
 
         void AddChild(const Ref<UIElement>& child);
-        void InsertChild(size_t index, const Ref<UIElement>& child);
-        void MoveChild(size_t oldIndex, size_t newIndex);
-        bool RemoveChild(const Ref<UIElement>& child);
-        void RemoveChildAt(size_t index);
-        void SetChildAt(size_t index, const Ref<UIElement>& child);
-        void ClearChildren();
         UIElement* GetParent() const { return _parent; }
-        const std::vector<Ref<UIElement>>& GetChildren() const { return _children; }
+        UIElementsCollection& GetChildren() { return _children; }
+        const UIElementsCollection& GetChildren() const { return _children; }
     private:
         void AttachChild(const Ref<UIElement>& child);
         void DetachChild(const Ref<UIElement>& child);
@@ -102,7 +118,7 @@ namespace Sgl
     private:
         RenderFragment _backgroundFragment;
         UIElement* _parent {};
-        std::vector<Ref<UIElement>> _children;
+        UIElementsCollection _children;
 
         Any _tag;
         float _cornersRadius = 0;
@@ -118,6 +134,7 @@ namespace Sgl
         friend class Window;
         friend class InputManager;
         friend class FocusManager;
+        friend class UIElementsCollection;
     };
 
     class UIElementStyle : public Style
