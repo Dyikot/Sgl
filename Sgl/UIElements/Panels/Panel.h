@@ -29,6 +29,7 @@ namespace Sgl
 
         void Add(const Ref<UIElement>& item);
         void Insert(size_t index, const Ref<UIElement>& item);
+        void Move(size_t oldIndex, size_t newIndex);
         bool Remove(const Ref<UIElement>& item);
         void RemoveAt(size_t index);		
         void Clear();

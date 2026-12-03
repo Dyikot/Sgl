@@ -377,6 +377,12 @@ namespace Sgl
         AttachChild(child);
     }
 
+    void UIElement::MoveChild(size_t oldIndex, size_t newIndex)
+    {
+        std::swap(_children[oldIndex], _children[newIndex]);
+        InvalidateArrange();
+    }
+
     bool UIElement::RemoveChild(const Ref<UIElement>& child)
     {
         auto it = std::ranges::find(_children, child);

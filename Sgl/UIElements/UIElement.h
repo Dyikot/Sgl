@@ -87,6 +87,7 @@ namespace Sgl
 
         void AddChild(const Ref<UIElement>& child);
         void InsertChild(size_t index, const Ref<UIElement>& child);
+        void MoveChild(size_t oldIndex, size_t newIndex);
         bool RemoveChild(const Ref<UIElement>& child);
         void RemoveChildAt(size_t index);
         void SetChildAt(size_t index, const Ref<UIElement>& child);

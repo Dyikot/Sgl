@@ -60,6 +60,11 @@ namespace Sgl
         _panel.InsertChild(index, item);
     }
 
+    void UIElementsCollection::Move(size_t oldIndex, size_t newIndex)
+    {
+        _panel.MoveChild(oldIndex, newIndex);
+    }
+
     bool UIElementsCollection::Remove(const Ref<UIElement>& item)
     {
         return _panel.RemoveChild(item);
