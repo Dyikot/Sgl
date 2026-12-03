@@ -63,8 +63,6 @@ namespace Sgl::UIElements
         void ScrollToLeft();
         void ScrollToRight();
 
-        static inline StyleableProperty ContentProperty { &SetContent, &GetContent };
-        static inline StyleableProperty ContentTemplateProperty { &SetContentTemplate, &GetContentTemplate };
         static inline StyleableProperty ScrollStepProperty { &SetScrollStep, &GetScrollStep };
     protected:
         void OnKeyDown(KeyEventArgs& e) override;

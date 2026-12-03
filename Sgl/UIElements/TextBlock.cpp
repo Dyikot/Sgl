@@ -1,8 +1,6 @@
 #include "TextBlock.h"
 #include "../Layout/LayoutHelper.h"
 
-#include <SDL3_ttf/SDL_ttf.h>
-
 namespace Sgl::UIElements
 {
     static constexpr uint32_t FontFamilyFlag	= 0x01;

@@ -428,6 +428,7 @@ namespace Sgl
         if(IsAttachedToLogicalTree())
         {
             child->OnAttachedToLogicalTree();
+            InvalidateMeasure();
         }
     }
 
@@ -438,6 +439,7 @@ namespace Sgl
         if(IsAttachedToLogicalTree())
         {
             child->OnDetachedFromLogicalTree();
+            InvalidateMeasure();
         }
     }
 
