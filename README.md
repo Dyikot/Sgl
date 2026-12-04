@@ -18,6 +18,7 @@ Sgl brings the retained-mode UI model popularized by WPF to modern C++ — witho
   - *Containers*: `Border`, `ScrollableView`
   - *Media*: `Image`
   - *RangeBase*: `ProgressBar`, `Slider`, `ScrollBar`
+  - *Collections*: `ItemsView`
 
 ## Roadmap
 - New UI elements
