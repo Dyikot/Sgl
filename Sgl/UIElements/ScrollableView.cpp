@@ -38,29 +38,6 @@ namespace Sgl::UIElements
         SetName("ScrollableView");
         SetIsFocusable(true);
         BuildTemplate();
-
-        ScrollMeasured += [this](ScrollableView& sender, EventArgs e)
-        {
-            auto extent = sender.GetExtent();
-            auto viewport = sender.GetViewport();
-            auto maxVerticalOffset = sender.GetMaxVerticalOffset();
-            auto maxHorizontalOffset = sender.GetMaxHorizontalOffset();
-
-            _verticalScrollBar->SetViewportSize(viewport.Height / extent.Height);
-            _verticalScrollBar->SetMaxValue(maxVerticalOffset);
-
-            _horizontalScrollBar->SetViewportSize(viewport.Width / extent.Width);
-            _horizontalScrollBar->SetMaxValue(maxHorizontalOffset);
-        };
-
-        ScrollChanged += [this](ScrollableView& sender, EventArgs e)
-        {
-            auto verticalOffset = sender.GetVerticalOffset();
-            auto horizontalOffset = sender.GetHorizontalOffset();
-
-            _verticalScrollBar->SetValue(verticalOffset);
-            _horizontalScrollBar->SetValue(horizontalOffset);
-        };
     }
 
     void ScrollableView::SetContent(const Ref<ObservableObject>& value)
@@ -85,32 +62,65 @@ namespace Sgl::UIElements
 
     void ScrollableView::SetScrollStep(float value)
     {
-        _scrollStep = std::max(1.0f, value);
-        SetProperty(ScrollStepProperty, _scrollStep, value, _ScrollStepSource);
+        value = std::max(1.0f, value);
+        SetProperty(ScrollStepProperty, _scrollStep, value);
+    }
+
+    float ScrollableView::GetScrollStep() const
+    {
+        return _scrollStep;
     }
 
     void ScrollableView::SetHorizontalOffset(float value)
     {
         value = std::clamp(value, 0.0f, _scrollInfo.MaxHorizontalOffset);
 
-        if(_scrollInfo.HorizontalOffset != value)
+        if(SetProperty(HorizontalOffsetProperty, _scrollInfo.HorizontalOffset, value))
         {
-            _scrollInfo.HorizontalOffset = value;
             InvalidateArrange();
-            ScrollChanged.Invoke(*this);
+            _horizontalScrollBar->SetValue(value);
         }
+    }
+
+    float ScrollableView::GetHorizontalOffset() const
+    {
+        return _scrollInfo.HorizontalOffset;
     }
 
     void ScrollableView::SetVerticalOffset(float value)
     {
         value = std::clamp(value, 0.0f, _scrollInfo.MaxVerticalOffset);
 
-        if(_scrollInfo.VerticalOffset != value)
+        if(SetProperty(VerticalOffsetProperty, _scrollInfo.VerticalOffset, value))
         {
-            _scrollInfo.VerticalOffset = value;
             InvalidateArrange();
-            ScrollChanged.Invoke(*this);
+            _verticalScrollBar->SetValue(value);
         }
+    }
+
+    float ScrollableView::GetVerticalOffset() const
+    {
+        return _scrollInfo.VerticalOffset;
+    }
+
+    float ScrollableView::GetMaxHorizontalOffset() const
+    {
+        return _scrollInfo.MaxHorizontalOffset;
+    }
+
+    float ScrollableView::GetMaxVerticalOffset() const
+    {
+        return _scrollInfo.MaxVerticalOffset;
+    }
+
+    FSize ScrollableView::GetExtent() const
+    {
+        return _scrollInfo.Extent;
+    }
+
+    FSize ScrollableView::GetViewport() const
+    {
+        return _scrollInfo.Viewport;
     }
 
     void ScrollableView::LineUp() 
@@ -233,7 +243,7 @@ namespace Sgl::UIElements
         _scrollInfo.MaxHorizontalOffset = dy > 0.0f ? dx : std::max(0.0f, dx - verticalScrollBarWidth);
         _scrollInfo.MaxVerticalOffset = dx > 0.0f ? dy : std::max(0.0f, dy - horizontalScrollBarHeight);
 
-        ScrollMeasured.Invoke(*this);
+        UpdateScrollBarsViewports();
 
         return desiredSize;
     }
@@ -305,10 +315,35 @@ namespace Sgl::UIElements
         };
 
         _content = New<ScrollContentPresenter>(_scrollInfo);
+        _content->PropertyChanged += [this](ObservableObject& sender, PropertyBase& property)
+        {
+            if(property == ContentUIElement::ContentProperty)
+            {
+                OnPropertyChanged(ContentProperty);
+            }
+            else if(property == ContentUIElement::ContentTemplateProperty)
+            {
+                OnPropertyChanged(ContentTemplateProperty);
+            }
+        };
 
         AddChild(_verticalScrollBar);
         AddChild(_horizontalScrollBar);
         AddChild(_content);
+    }
+
+    void ScrollableView::UpdateScrollBarsViewports()
+    {
+        auto extent = GetExtent();
+        auto viewport = GetViewport();
+        auto maxVerticalOffset = GetMaxVerticalOffset();
+        auto maxHorizontalOffset = GetMaxHorizontalOffset();
+
+        _verticalScrollBar->SetViewportSize(viewport.Height / extent.Height);
+        _verticalScrollBar->SetMaxValue(maxVerticalOffset);
+
+        _horizontalScrollBar->SetViewportSize(viewport.Width / extent.Width);
+        _horizontalScrollBar->SetMaxValue(maxHorizontalOffset);
     }
 }
 

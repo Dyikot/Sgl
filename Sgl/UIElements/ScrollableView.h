@@ -25,12 +25,9 @@ namespace Sgl::UIElements
     class ScrollableView : public UIElement
     {
     public:
-        using ScrollEvenetHandler = EventHandler<ScrollableView>;
+        using ScrollEventHandler = EventHandler<ScrollableView>;
     public:
         ScrollableView();
-
-        Event<ScrollEvenetHandler> ScrollMeasured;
-        Event<ScrollEvenetHandler> ScrollChanged;
 
         void SetContent(const Ref<ObservableObject>& value);
         const Ref<ObservableObject>& GetContent() const;
@@ -39,19 +36,19 @@ namespace Sgl::UIElements
         const Ref<IDataTemplate>& GetContentTemplate() const;
 
         void SetScrollStep(float value);
-        float GetScrollStep() const { return _scrollStep; }
+        float GetScrollStep() const;
 
         void SetHorizontalOffset(float value);
-        float GetHorizontalOffset() const { return _scrollInfo.HorizontalOffset; }
+        float GetHorizontalOffset() const;
 
         void SetVerticalOffset(float value);
-        float GetVerticalOffset() const { return _scrollInfo.VerticalOffset; }
+        float GetVerticalOffset() const;
 
-        float GetMaxHorizontalOffset() const { return _scrollInfo.MaxHorizontalOffset; }
-        float GetMaxVerticalOffset() const { return _scrollInfo.MaxVerticalOffset; }
+        float GetMaxHorizontalOffset() const;
+        float GetMaxVerticalOffset() const;
 
-        FSize GetExtent() const { return _scrollInfo.Extent; }
-        FSize GetViewport() const { return _scrollInfo.Viewport; }
+        FSize GetExtent() const;
+        FSize GetViewport() const;
 
         void LineUp();
         void LineDown();
@@ -63,7 +60,11 @@ namespace Sgl::UIElements
         void ScrollToLeft();
         void ScrollToRight();
 
-        static inline StyleableProperty ScrollStepProperty { &SetScrollStep, &GetScrollStep };
+        static inline DirectProperty ContentProperty { &SetContent, &GetContent };
+        static inline DirectProperty ContentTemplateProperty { &SetContentTemplate, &GetContentTemplate };
+        static inline DirectProperty ScrollStepProperty { &SetScrollStep, &GetScrollStep };
+        static inline DirectProperty HorizontalOffsetProperty { &SetHorizontalOffset, &GetHorizontalOffset };
+        static inline DirectProperty VerticalOffsetProperty { &SetVerticalOffset, &GetVerticalOffset };
     protected:
         void OnKeyDown(KeyEventArgs& e) override;
         void OnMouseWheelChanged(MouseWheelEventArgs& e) override;
@@ -72,6 +73,7 @@ namespace Sgl::UIElements
         void ArrangeContent(FRect rect) override;
     private:
         void BuildTemplate();
+        void UpdateScrollBarsViewports();
     private:
         ScrollInfo _scrollInfo {};
         float _scrollStep = 40;
@@ -79,7 +81,5 @@ namespace Sgl::UIElements
         Ref<ScrollBar> _verticalScrollBar;
         Ref<ScrollBar> _horizontalScrollBar;
         Ref<ContentUIElement> _content;
-
-        ValueSource _ScrollStepSource {};
     };
 }
