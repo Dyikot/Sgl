@@ -74,6 +74,7 @@ namespace Sgl
         void Render(RenderContext& context) final;
         void ApplyStyling();
         Ref<UIElement> FindChild(const std::string& name);
+        UIElement* FindParent(const std::string& name);
 
         static inline const VisualState OnHover = VisualState::Register("hover");
         static inline const VisualState OnPressed = VisualState::Register("pressed");

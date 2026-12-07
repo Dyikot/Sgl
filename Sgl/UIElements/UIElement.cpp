@@ -188,6 +188,18 @@ namespace Sgl
         return nullptr;
     }
 
+    UIElement* UIElement::FindParent(const std::string& name)
+    {
+        UIElement* parent = _parent;
+
+        while(parent && parent->GetName() != name)
+        {
+            parent = parent->GetParent();
+        }
+
+        return parent;
+    }
+
     void UIElement::OnPropertyChanged(PropertyBase& property)
     {
         Layoutable::OnPropertyChanged(property);
