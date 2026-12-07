@@ -4,17 +4,17 @@ namespace Sgl::UIElements
 {
     void RangeBase::SetValue(float value)
     {
-        SetProperty(ValueProperty, _value, Clamp(value), _valueSource);
+        SetProperty(ValueProperty, _value, Clamp(value));
     }
 
     void RangeBase::SetMinValue(float value)
     {
-        SetProperty(MinValueProperty, _minValue, value, _minValueSource);
+        SetProperty(MinValueProperty, _minValue, value);
     }
 
     void RangeBase::SetMaxValue(float value)
     {
-        SetProperty(MaxValueProperty, _maxValue, value, _maxValueSource);
+        SetProperty(MaxValueProperty, _maxValue, value);
     }
 
     void RangeBase::SetOrientation(Orientation value)
@@ -57,7 +57,7 @@ namespace Sgl::UIElements
         else if(property == OrientationProperty)
         {
             InvalidateRender();
-        }		
+        }
     }
 
     void RangeBase::OnValueChanged(float value)

@@ -4,8 +4,6 @@
 
 namespace Sgl
 {
-    class Panel;
-
     class Panel : public UIElement
     {
     public:
@@ -16,7 +14,5 @@ namespace Sgl
     protected:
         FSize MeasureContent(FSize availableSize) override;
         void ArrangeContent(FRect rect) override;
-
-        friend class UIElementsCollection;
     };
 }

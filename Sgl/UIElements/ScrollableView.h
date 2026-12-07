@@ -25,8 +25,6 @@ namespace Sgl::UIElements
     class ScrollableView : public UIElement
     {
     public:
-        using ScrollEventHandler = EventHandler<ScrollableView>;
-    public:
         ScrollableView();
 
         void SetContent(const Ref<ObservableObject>& value);

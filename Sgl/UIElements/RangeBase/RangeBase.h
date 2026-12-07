@@ -27,9 +27,9 @@ namespace Sgl::UIElements
 
         float GetRelativeValue() const;
 
-        static inline StyleableProperty ValueProperty { &SetValue, &GetValue };
-        static inline StyleableProperty MinValueProperty { &SetMinValue, &GetMinValue };
-        static inline StyleableProperty MaxValueProperty { &SetMaxValue, &GetMaxValue };
+        static inline DirectProperty ValueProperty { &SetValue, &GetValue };
+        static inline DirectProperty MinValueProperty { &SetMinValue, &GetMinValue };
+        static inline DirectProperty MaxValueProperty { &SetMaxValue, &GetMaxValue };
         static inline StyleableProperty OrientationProperty { &SetOrientation, &GetOrientation };
     protected:
         void OnPropertyChanged(PropertyBase& property) override;
@@ -42,9 +42,6 @@ namespace Sgl::UIElements
         float _value = _minValue;
         Orientation _orientation = Orientation::Horizontal;
 
-        ValueSource _minValueSource {};
-        ValueSource _maxValueSource {};
-        ValueSource _valueSource {};
         ValueSource _orientationSource {};
     };
 }

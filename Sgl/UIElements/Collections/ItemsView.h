@@ -15,6 +15,7 @@ namespace Sgl::UIElements
     {
     public:
         ItemsView();
+        ~ItemsView();
 
         void SetItemsPanel(Ref<Panel> value);
         Ref<Panel> GetItemsPanel() const;

@@ -18,6 +18,8 @@ namespace Sgl::UIElements
         AddChild(_presenter);
     }
 
+    ItemsView::~ItemsView() = default;
+
     void ItemsView::SetItemsPanel(Ref<Panel> value)
     {
         _presenter->SetContent(value);
