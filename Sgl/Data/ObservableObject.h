@@ -114,7 +114,14 @@ namespace Sgl
 
         bool operator==(const PropertyObserver& other) const
         {
-            return property == other.property && observer == other.observer;
+            if constexpr(std::equality_comparable<TObserver>)
+            {
+                return property == other.property && observer == other.observer;
+            }
+            else
+            {
+                return false;
+            }
         }
     };
 }

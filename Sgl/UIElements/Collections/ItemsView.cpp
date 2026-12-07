@@ -8,6 +8,10 @@ namespace Sgl::UIElements
     {
         _presenter = New<ContentUIElement>();
         _presenter->SetName("ItemsPresenter");
+        _presenter->AddObserver(ContentUIElement::ContentProperty, [this](Ref<ObservableObject> content)
+        {
+            OnPropertyChanged(ItemsPanelProperty);
+        });
 
         SetName("ItemsView");
         SetItemsPanel(New<StackPanel>());
@@ -28,7 +32,7 @@ namespace Sgl::UIElements
     {
         auto source = _source;
 
-        if(SetProperty(ItemsSourceProperty, _source, value, _sourceSource))
+        if(SetProperty(ItemsSourceProperty, _source, value))
         {
             if(source)
             {

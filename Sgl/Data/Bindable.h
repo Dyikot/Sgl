@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "Binding.h"
+#include "DirectProperty.h"
 #include "StyleableProperty.h"
 #include "../Base/Tools/Concepts.h"
 #include "../Input/Cursor.h"

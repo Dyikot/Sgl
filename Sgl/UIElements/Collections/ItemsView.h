@@ -22,7 +22,8 @@ namespace Sgl::UIElements
         void SetItemsSource(Ref<IItemsSource> value);
         Ref<IItemsSource> GetItemsSource() const { return _source; }
 
-        static inline StyleableProperty ItemsSourceProperty { &SetItemsSource, &GetItemsSource };
+        static inline DirectProperty ItemsPanelProperty { &SetItemsPanel, &GetItemsPanel };
+        static inline DirectProperty ItemsSourceProperty { &SetItemsSource, &GetItemsSource };
     protected:
         void OnPropertyChanged(PropertyBase& property) override;
         FSize MeasureContent(FSize availableSize) override;
@@ -33,7 +34,5 @@ namespace Sgl::UIElements
     private:
         Ref<ContentUIElement> _presenter;
         Ref<IItemsSource> _source;
-
-        ValueSource _sourceSource {};
     };
 }
