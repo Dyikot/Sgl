@@ -89,42 +89,17 @@ namespace Sgl::UIElements
         {
             InvalidateMeasure();
         }
-        else if(property == FontSizeProperty)
-        {
-            InvalidateFont();
-            InvalidateTextTexture();
-            InvalidateMeasure();
-        }
-        else if(property == TextAlignmentProperty)
-        {
-            InvalidateFont();
-            InvalidateTextTexture();
-            InvalidateMeasure();
-        }
         else if(property == TextWrappingProperty)
         {
             InvalidateTextTexture();
             InvalidateMeasure();
         }
-        else if(property == FontFamilyProperty)
-        {
-            InvalidateFont();
-            InvalidateTextTexture();
-            InvalidateMeasure();
-        }
-        else if(property == FontStyleProperty)
-        {
-            InvalidateFont();
-            InvalidateTextTexture();
-            InvalidateRender();
-        }
-        else if(property == FontOutlineProperty)
-        {
-            InvalidateFont();
-            InvalidateTextTexture();
-            InvalidateMeasure();
-        }
-        else if(property == FlowDirectionProperty)
+        else if(property == FontSizeProperty || 
+                property == TextAlignmentProperty ||
+                property == FontFamilyProperty ||
+                property == FontStyleProperty ||
+                property == FontOutlineProperty || 
+                property == FlowDirectionProperty)
         {
             InvalidateFont();
             InvalidateTextTexture();
