@@ -95,10 +95,13 @@ namespace Sgl::UIElements
             return;
         }
 
+        auto count = _source->Count();
+
         auto& children = panel->GetChildren();
         children.Clear();
+        children.Reserve(count);
                 
-        for(size_t i = 0; i < _source->Count(); i++)
+        for(size_t i = 0; i < count; i++)
         {
             if(auto item = BuildItem(i))
             {

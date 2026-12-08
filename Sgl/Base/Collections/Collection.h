@@ -80,6 +80,13 @@ namespace Sgl
             ClearItems();
         }
 
+        //! @brief Increase the capacity of the collection
+        //! @param size New capacity
+        void Reserve(size_t size)
+        {
+            _items.reserve(size);
+        }
+
         //! @brief Determines whether an element is in the collection
         //! @param item The item to locate
         //! @return True if the item is found; otherwise, false
