@@ -48,13 +48,19 @@ namespace Sgl::UIElements
         }
     }
 
+    size_t ItemsView::GetItemsCount() const
+    {
+        auto panel = GetItemsPanel();
+        return panel ? panel->GetChildren().Count() : 0;
+    }
+
     void ItemsView::OnPropertyChanged(PropertyBase& property)
     {
         UIElement::OnPropertyChanged(property);
 
         if(property == ItemsSourceProperty)
         {
-            CreateItems();
+            OnItemsSourceChanged();
         }
     }
 
@@ -67,6 +73,16 @@ namespace Sgl::UIElements
     void ItemsView::ArrangeContent(FRect rect)
     {
         _presenter->Arrange(rect);
+    }
+
+    Ref<ContentUIElement> ItemsView::CreateItemDecorator() const
+    {
+        return nullptr;
+    }
+
+    void ItemsView::OnItemsSourceChanged()
+    {
+        CreateItems();
     }
 
     void ItemsView::CreateItems()
@@ -83,11 +99,29 @@ namespace Sgl::UIElements
                 
         for(size_t i = 0; i < _source->Count(); i++)
         {
-            if(auto child = _source->Build(i))
+            if(auto item = BuildItem(i))
             {
-                children.Add(child);
+                children.Add(item);
             }
         }
+    }
+
+    Ref<UIElement> ItemsView::BuildItem(size_t index) const
+    {
+        if(auto child = _source->Build(index))
+        {
+            if(auto itemDecorator = CreateItemDecorator())
+            {
+                itemDecorator->SetContent(child);
+                return itemDecorator;
+            }
+            else
+            {
+                return child;
+            }
+        }
+
+        return nullptr;
     }
 
     void ItemsView::OnItemsSourceChanged(IItemsSource& sender, const CollectionChangedEventArgs& e)
@@ -106,7 +140,7 @@ namespace Sgl::UIElements
                 for(size_t i = 0; i < e.Count; i++)
                 {
                     auto index = e.Index + i;
-                    panel->GetChildren().Insert(index, sender.Build(index));
+                    panel->GetChildren().Insert(index, BuildItem(index));
                 }
 
                 break;
@@ -128,7 +162,7 @@ namespace Sgl::UIElements
                 for(size_t i = 0; i < e.Count; i++)
                 {
                     auto index = e.Index + i;
-                    panel->GetChildren().SetElementAt(index, sender.Build(index));
+                    panel->GetChildren().SetElementAt(index, BuildItem(index));
                 }
 
                 break;
@@ -146,5 +180,7 @@ namespace Sgl::UIElements
                 break;
             }
         }
+
+        OnItemsSourceChanged(e);
     }
 }

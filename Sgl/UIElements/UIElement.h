@@ -85,7 +85,7 @@ namespace Sgl
         static inline StyleableProperty IsFocusableProperty { &SetIsFocusable, &IsFocusable };
         static inline StyleableProperty ClipToBoundsProperty { &SetClipToBounds, &GetClipToBounds };
     protected:
-        ~UIElement() = default;
+        ~UIElement();
         void OnPropertyChanged(PropertyBase& property) override;
         void SetParent(Styleable* parent) override;
         void OnCursorChanged(Cursor cursor) final;

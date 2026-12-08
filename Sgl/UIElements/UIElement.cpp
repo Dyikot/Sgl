@@ -63,6 +63,14 @@ namespace Sgl
         _children(*this)
     {}
 
+    UIElement::~UIElement()
+    {
+        for(auto& child : _children)
+        {
+            child->SetParent(nullptr);
+        }
+    }
+
     void UIElement::SetTag(const Any& value)
     {
         SetProperty(TagProperty, _tag, value, _tagSource);

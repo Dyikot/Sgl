@@ -23,14 +23,20 @@ namespace Sgl::UIElements
         void SetItemsSource(Ref<IItemsSource> value);
         Ref<IItemsSource> GetItemsSource() const { return _source; }
 
+        size_t GetItemsCount() const;
+
         static inline DirectProperty ItemsPanelProperty { &SetItemsPanel, &GetItemsPanel };
         static inline DirectProperty ItemsSourceProperty { &SetItemsSource, &GetItemsSource };
     protected:
         void OnPropertyChanged(PropertyBase& property) override;
         FSize MeasureContent(FSize availableSize) override;
         void ArrangeContent(FRect rect) override;
+        virtual Ref<ContentUIElement> CreateItemDecorator() const;
+        virtual void OnItemsSourceChanged();
+        virtual void OnItemsSourceChanged(const CollectionChangedEventArgs& e) {}
     private:
         void CreateItems();
+        Ref<UIElement> BuildItem(size_t index) const;
         void OnItemsSourceChanged(IItemsSource& sender, const CollectionChangedEventArgs& e);
     private:
         Ref<ContentUIElement> _presenter;
