@@ -1,14 +1,15 @@
 #include "ItemsView.h"
 #include "../Panels/StackPanel.h"
 #include "../ContentUIElement.h"
+#include "../ScrollableView.h"
 
 namespace Sgl::UIElements
 {
     ItemsView::ItemsView()
     {
-        _presenter = New<ContentUIElement>();
+        _presenter = New<ScrollableView>();
         _presenter->SetName("ItemsPresenter");
-        _presenter->AddObserver(ContentUIElement::ContentProperty, [this](Ref<ObservableObject> content)
+        _presenter->AddObserver(ScrollableView::ContentProperty, [this](Ref<ObservableObject> content)
         {
             OnPropertyChanged(ItemsPanelProperty);
         });

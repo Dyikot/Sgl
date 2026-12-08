@@ -11,6 +11,8 @@ namespace Sgl
 
 namespace Sgl::UIElements
 {
+    class ScrollableView;
+
     class ItemsView : public UIElement
     {
     public:
@@ -39,7 +41,7 @@ namespace Sgl::UIElements
         Ref<UIElement> BuildItem(size_t index) const;
         void OnItemsSourceChanged(IItemsSource& sender, const CollectionChangedEventArgs& e);
     private:
-        Ref<ContentUIElement> _presenter;
+        Ref<ScrollableView> _presenter;
         Ref<IItemsSource> _source;
     };
 }

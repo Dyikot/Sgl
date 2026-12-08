@@ -245,11 +245,12 @@ namespace Sgl::UIElements
 
         UpdateScrollBarsViewports();
 
-        return desiredSize;
+        return viewport == extent ? extent : desiredSize;
     }
 
     FSize ScrollableView::MeasureContent(FSize availableSize)
     {
+        // Measure vertical/horizontal scrollbars and content
         for(auto& child : GetChildren())
         {
             child->Measure(availableSize);

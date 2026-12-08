@@ -54,7 +54,7 @@ namespace Sgl::UIElements
     {
         Selector::OnKeyDown(e);
 
-        switch(e.Key)
+        /*switch(e.Key)
         {
             case KeyCodes::Up:
             case KeyCodes::Left:
@@ -62,6 +62,7 @@ namespace Sgl::UIElements
                 int itemsCount = GetItemsCount();
                 int index = GetSelectedIndex();
                 SetSelectedIndex(index <= 0 ? itemsCount - 1 : index - 1);
+                e.Handled = true;
                 break;
             }
 
@@ -71,6 +72,7 @@ namespace Sgl::UIElements
                 int itemsCount = GetItemsCount();
                 int nextIndex = (GetSelectedIndex() + 1) % itemsCount;
                 SetSelectedIndex(nextIndex);
+                e.Handled = true;
                 break;
             }
 
@@ -85,7 +87,7 @@ namespace Sgl::UIElements
                 SetSelectedIndex(static_cast<int>(GetItemsCount()) - 1);
                 break;
             }
-        }
+        }*/
     }
 
     void ListBoxItemStyle::OnState(StyleContext& context, const VisualStateSet& states)
