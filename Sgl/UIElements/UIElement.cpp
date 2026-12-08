@@ -328,7 +328,7 @@ namespace Sgl
                 OnMouseEnter(e);		
             }
 
-            MouseMove.Invoke(*this, e);			
+            MouseMove.Invoke(*this, e);
         }
         else if (wasMouseOver)
         {

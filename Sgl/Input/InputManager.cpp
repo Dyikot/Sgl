@@ -111,7 +111,7 @@ namespace Sgl
 
         SDL_SetCursor(target ? target->GetCursor() : _window.GetCursor());
 
-        if(_hoveredElement != target && _hoveredElement && !IsPointInRect(e.X, e.Y, _hoveredElement->GetBounds()))
+        if(_hoveredElement != target && _hoveredElement)
         {
             HandleMouseMove(e, _hoveredElement.Get());
         }

@@ -231,6 +231,8 @@ namespace Sgl
     void Application::HandleInputEvents()
     {
         SDL_Event e;
+        bool mouseWheelChanged = false;
+
         while(SDL_PollEvent(&e))
         {
             switch(e.type)
@@ -300,6 +302,7 @@ namespace Sgl
                         };
 
                         window->OnMouseWheelChanged(args);
+                        mouseWheelChanged = true;
                     }
 
                     break;
@@ -547,6 +550,15 @@ namespace Sgl
                 default:
                     break;
             }
+        }
+
+        if(mouseWheelChanged)
+        {
+            SDL_Event e;
+            e.type = SDL_EVENT_MOUSE_MOTION;
+            e.motion.windowID = _focusedWindow->GetId();
+            SDL_GetMouseState(&e.motion.x, &e.motion.y);
+            SDL_PushEvent(&e);
         }
     }
 

@@ -12,20 +12,20 @@ namespace Sgl
     //! @param x X-coordinate of the point
     //! @param y Y-coordinate of the point
     //! @param rect The rectangle to test against
-    //! @return True if the point is inside or on the edge of the rectangle; otherwise, false
+    //! @return True if the point is inside of the rectangle; otherwise, false
     constexpr bool IsPointInRect(float x, float y, FRect rect) noexcept
     {
-        return x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
+        return x > rect.x && x < rect.x + rect.w && y > rect.y && y < rect.y + rect.h;
     }
 
     //! @brief Determines whether a point (x, y) lies within the bounds of an integer rectangle
     //! @param x X-coordinate of the point
     //! @param y Y-coordinate of the point
     //! @param rect The rectangle to test against
-    //! @return True if the point is inside or on the edge of the rectangle; otherwise, false
+    //! @return True if the point is inside of the rectangle; otherwise, false
     constexpr bool IsPointInRect(int x, int y, Rect rect) noexcept
     {
-        return x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
+        return x > rect.x && x < rect.x + rect.w && y > rect.y && y < rect.y + rect.h;
     }
 
     //! @brief Shrinks a size by subtracting the horizontal and vertical thickness
