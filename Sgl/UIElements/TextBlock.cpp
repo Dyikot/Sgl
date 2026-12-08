@@ -3,13 +3,6 @@
 
 namespace Sgl::UIElements
 {
-    static constexpr uint32_t FontFamilyFlag	= 0x01;
-    static constexpr uint32_t FontSizeFlag		= 0x02;
-    static constexpr uint32_t FontStyleFlag		= 0x04;
-    static constexpr uint32_t FontOutlineFlag	= 0x08;
-    static constexpr uint32_t FlowDirectionFlag	= 0x10;
-    static constexpr uint32_t TextAlignmentFlag	= 0x20;
-
     TextBlock::TextBlock()
     {
         SetName("TextBlock");
@@ -22,27 +15,27 @@ namespace Sgl::UIElements
 
     void TextBlock::SetFontSize(float value)
     {
-        SetProperty(FontSizeProperty, _fontSize, value, _fontSizeSource);
+        SetProperty(FontSizeProperty, _fontInfo.size, value, _fontSizeSource);
     }
 
     void TextBlock::SetFontOutline(int value)
     {
-        SetProperty(FontOutlineProperty, _outline, value, _outlineSource);
+        SetProperty(FontOutlineProperty, _fontInfo.outline, value, _outlineSource);
     }
 
     void TextBlock::SetFontFamily(FontFamily value)
     {
-        SetProperty(FontFamilyProperty, _fontFamily, value, _fontFamilySource);
+        SetProperty(FontFamilyProperty, _fontInfo.family, value, _fontFamilySource);
     }
 
     void TextBlock::SetFlowDirection(FlowDirection value)
     {
-        SetProperty(FlowDirectionProperty, _flowDirection, value, _flowDirectionSource);
+        SetProperty(FlowDirectionProperty, _fontInfo.flowDirection, value, _flowDirectionSource);
     }
 
     void TextBlock::SetFontStyle(FontStyle value)
     {
-        SetProperty(FontStyleProperty, _fontStyle, value, _fontStyleSource);
+        SetProperty(FontStyleProperty, _fontInfo.style, value, _fontStyleSource);
     }
 
     void TextBlock::SetForeground(Color value)
@@ -62,7 +55,7 @@ namespace Sgl::UIElements
 
     void TextBlock::SetTextAlignment(TextAlignment value)
     {
-        SetProperty(TextAlignmentProperty, _textAlignment, value, _textAlignmentSource);
+        SetProperty(TextAlignmentProperty, _fontInfo.textAlignment, value, _textAlignmentSource);
     }
 
     void TextBlock::SetPadding(Thickness value)
@@ -98,13 +91,13 @@ namespace Sgl::UIElements
         }
         else if(property == FontSizeProperty)
         {
-            InvalidateFont(FontSizeFlag);
+            InvalidateFont();
             InvalidateTextTexture();
             InvalidateMeasure();
         }
         else if(property == TextAlignmentProperty)
         {
-            InvalidateFont(TextAlignmentFlag);
+            InvalidateFont();
             InvalidateTextTexture();
             InvalidateMeasure();
         }
@@ -115,25 +108,25 @@ namespace Sgl::UIElements
         }
         else if(property == FontFamilyProperty)
         {
-            InvalidateFont(FontFamilyFlag);
+            InvalidateFont();
             InvalidateTextTexture();
             InvalidateMeasure();
         }
         else if(property == FontStyleProperty)
         {
-            InvalidateFont(FontStyleFlag);
+            InvalidateFont();
             InvalidateTextTexture();
             InvalidateRender();
         }
         else if(property == FontOutlineProperty)
         {
-            InvalidateFont(FontOutlineFlag);
+            InvalidateFont();
             InvalidateTextTexture();
             InvalidateMeasure();
         }
         else if(property == FlowDirectionProperty)
         {
-            InvalidateFont(FlowDirectionFlag);
+            InvalidateFont();
             InvalidateTextTexture();
             InvalidateMeasure();
         }
@@ -157,14 +150,14 @@ namespace Sgl::UIElements
             return FSize();
         }
 
-        if(_fontFlags > 0)
+        if(!_font)
         {
-            UpdateFont();
+            _font.emplace(_fontInfo);
         }
 
         auto [width, height] = _textWrapping == TextWrapping::NoWrap
-            ? _font.GetTextSize(_text)
-            : _font.GetWrappedTextSize(_text, availableSize.Width);
+            ? _font->GetTextSize(_text)
+            : _font->GetWrappedTextSize(_text, availableSize.Width);
 
         FSize size(width, height);
         SetTextBounds(FRect(0, 0, size.Width, size.Height));
@@ -178,43 +171,9 @@ namespace Sgl::UIElements
         _textBounds.y = rect.y + _padding.Top;
     }
 
-    void TextBlock::InvalidateFont(uint32_t flag)
+    void TextBlock::InvalidateFont()
     {
-        _fontFlags |= flag;
-    }
-
-    void TextBlock::UpdateFont()
-    {
-        if(_fontFlags & FontFamilyFlag)
-        {
-            _font = Font(_fontFamily, _fontSize);
-        }
-        else if(_fontFlags & FontSizeFlag)
-        {
-            _font.SetSize(_fontSize);
-        }
-
-        if(_fontFlags & FontStyleFlag)
-        {
-            _font.SetStyle(_fontStyle);
-        }
-
-        if(_fontFlags & FontOutlineFlag)
-        {
-            _font.SetOutline(_outline);
-        }
-
-        if(_fontFlags & FlowDirectionFlag)
-        {
-            _font.SetFlowDirection(_flowDirection);
-        }
-
-        if(_fontFlags & TextAlignmentFlag)
-        {
-            _font.SetTextAligment(_textAlignment);
-        }
-
-        _fontFlags = 0;
+        _font.reset();
     }
 
     void TextBlock::SetTextBounds(FRect bounds)
@@ -231,8 +190,8 @@ namespace Sgl::UIElements
         if(!_textTexture && !_text.empty())
         {
             _textTexture = _textWrapping == TextWrapping::NoWrap
-                ? Texture(renderer, FontQuality::Blended, _font, GetText(), GetForeground())
-                : Texture(renderer, FontQuality::Blended, _font, GetText(), _textBounds.w, GetForeground());
+                ? Texture(renderer, FontQuality::Blended, *_font, GetText(), GetForeground())
+                : Texture(renderer, FontQuality::Blended, *_font, GetText(), _textBounds.w, GetForeground());
         }
 
         return _textTexture;

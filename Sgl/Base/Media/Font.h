@@ -50,11 +50,11 @@ namespace Sgl
     //! (e.g., Bold | Italic for bold italic text).
     enum class FontStyle
     {
-        Normal = 0x0,   // No special styling.
-        Bold = 0x1,   // Thickened character strokes.
-        Italic = 0x2,   // Slanted, cursive-style characters.
-        Underline = 0x4,   // A line drawn beneath the text.
-        Strikethrough = 0x8    // A horizontal line through the middle of the text.
+        Normal = 0x0,           // No special styling.
+        Bold = 0x1,             // Thickened character strokes.
+        Italic = 0x2,           // Slanted, cursive-style characters.
+        Underline = 0x4,        // A line drawn beneath the text.
+        Strikethrough = 0x8     // A horizontal line through the middle of the text.
     };
 
     constexpr FontStyle operator|(FontStyle left, FontStyle right) noexcept
@@ -102,49 +102,25 @@ namespace Sgl
         LCD      // Subpixel rendering optimized for LCD screens (crisp text on RGB stripe displays).
     };
 
-    //! @brief A low-level, non-copyable wrapper around an SDL_ttf font object (TTF_Font*).
-    //! Encapsulates font rendering settings such as size, style, outline, text alignment, and flow direction.
-    //! Internally manages the lifetime of the TTF_Font resource and provides safe move semantics.
+    struct FontInfo
+    {
+        FontFamily family;
+        float size;
+        int outline;
+        FontStyle style;
+        FlowDirection flowDirection;
+        TextAlignment textAlignment;
+
+        bool operator==(const FontInfo& other) const;
+    };
+
     class Font
     {
     public:
-        //! @brief Constructs an empty TrueTypeFont with no associated font
-        Font() = default;
-
-        //! @brief Constructs a font instance from the given font family and point size.
-        //! Loads or retrieves the underlying TTF_Font using the specified family and size.
-        //! @param fontFamily The font family to use
-        //! @param size The font size in points
-        Font(FontFamily fontFamily, float size);
-
-        Font(const Font&) = delete;
-
-        //! @brief Move constructor. Transfers ownership of the underlying TTF_Font resource
+        explicit Font(const FontInfo& fontInfo);
+        Font(const FontFamily& fontFamily, float size);
+        Font(const Font& other);
         Font(Font&& other) noexcept;
-
-        //! @brief Destructor. Releases the underlying TTF_Font if owned
-        ~Font();
-
-        //! @brief Changes the font size
-        //! @param size New font size in points
-        void SetSize(float size);
-
-        //! @brief Applies a set of font styles (bold, italic, underline, strikethrough) to the font
-        //! @param fontStyle The combined font style flags
-        void SetStyle(FontStyle fontStyle);
-
-        //! @brief Sets the outline thickness (in pixels) for rendered glyphs.
-        //! A value of 0 disables outlining.
-        //! @param outline Outline width in pixels
-        void SetOutline(int outline);
-
-        //! @brief Specifies the direction in which text flows when rendered (e.g., left-to-right or top-to-bottom)
-        //! @param flowDirection The desired text flow direction
-        void SetFlowDirection(FlowDirection flowDirection);
-
-        //! @brief Sets the horizontal alignment for multi-line or bounded text rendering
-        //! @param textAlignment The text alignment (left, center, or right)
-        void SetTextAligment(TextAlignment textAlignment);
 
         //! @brief Calculates the size of a single line of text without wrapping
         //! @param text The UTF-8 encoded string of text to measure
@@ -157,9 +133,7 @@ namespace Sgl
         //! @return The bounding box size of the wrapped text
         Size GetWrappedTextSize(const std::string text, int wrapWidth) const;
 
-        Font& operator=(const Font&) = delete;
-
-        //! @brief Move assignment operator. Transfers ownership of the TTF_Font resource
+        Font& operator=(const Font& other);
         Font& operator=(Font&& other) noexcept;
 
         //! @brief Implicit conversion to the underlying TTF_Font pointer for direct use with SDL_ttf APIs

@@ -4,6 +4,7 @@
 #include "Base/Exceptions.h"
 #include "Base/Logging.h"
 #include "Styling/StyleContext.h"
+#include "Base/Time/Timer.h"
 
 namespace Sgl
 {
@@ -552,14 +553,18 @@ namespace Sgl
         {
             if(_content->NeedsMeasure())
             {
+                //Stopwatch sw = Stopwatch::StartNew();
                 auto [width, height] = GetSize();
                 _content->Measure(FSize(width, height));
+                //Logging::LogInfo("Measure: {}", sw.Elapsed().ToString());
             }
 
             if(_content->NeedsArrange())
             {
+                //Stopwatch sw = Stopwatch::StartNew();
                 auto [width, height] = GetSize();
                 _content->Arrange(FRect(0, 0, width, height));
+                //Logging::LogInfo("Arrange: {}", sw.Elapsed().ToString());
             }
         }
     }

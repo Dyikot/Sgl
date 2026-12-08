@@ -14,19 +14,19 @@ namespace Sgl::UIElements
         const std::string& GetText() const { return _text; }
 
         void SetFontSize(float value);
-        float GetFontSize() const { return _fontSize; }
+        float GetFontSize() const { return _fontInfo.size; }
 
         void SetFontOutline(int value);
-        int GetFontOutline() const { return _outline; }
+        int GetFontOutline() const { return _fontInfo.outline; }
 
         void SetFontFamily(FontFamily value);
-        FontFamily GetFontFamily() const { return _fontFamily; }
+        FontFamily GetFontFamily() const { return _fontInfo.family; }
 
         void SetFlowDirection(FlowDirection value);
-        FlowDirection GetFlowDirection() const { return _flowDirection; }
+        FlowDirection GetFlowDirection() const { return _fontInfo.flowDirection; }
 
         void SetFontStyle(FontStyle value);
-        FontStyle GetFontStyle() const { return _fontStyle; }
+        FontStyle GetFontStyle() const { return _fontInfo.style; }
 
         void SetForeground(Color value);
         Color GetForeground() const;
@@ -35,7 +35,7 @@ namespace Sgl::UIElements
         TextWrapping GetTextWrapping() const { return _textWrapping; }
 
         void SetTextAlignment(TextAlignment value);
-        TextAlignment GetTextAlignment() const { return _textAlignment; }
+        TextAlignment GetTextAlignment() const { return _fontInfo.textAlignment; }
 
         void SetPadding(Thickness value);
         Thickness GetPadding() const { return _padding; }
@@ -58,20 +58,23 @@ namespace Sgl::UIElements
         FSize MeasureContent(FSize availableSize) override;
         void ArrangeContent(FRect rect) override;
     private:
-        void InvalidateFont(uint32_t flag);
-        void UpdateFont();
+        void InvalidateFont();
         void SetTextBounds(FRect bounds);
         Texture& GetTextTexture(SDL_Renderer* renderer);
     private:
         std::string _text;
-        float _fontSize = 16;
-        int _outline = 0;
-        FontFamily _fontFamily = FontFamily::GetDefault();
-        FlowDirection _flowDirection = FlowDirection::BottomToTop;
-        FontStyle _fontStyle = FontStyle::Normal;
+        FontInfo _fontInfo = 
+        {
+            .family = FontFamily::GetDefault(),
+            .size = 16,
+            .outline = 0,
+            .style = FontStyle::Normal,
+            .flowDirection = FlowDirection::LeftToRight,
+            .textAlignment = TextAlignment::Left
+        };
+        
         Color _foreground = Colors::Black;
         TextWrapping _textWrapping = TextWrapping::NoWrap;
-        TextAlignment _textAlignment = TextAlignment::Left;
         Thickness _padding;
 
         ValueSource _textSource {};
@@ -86,8 +89,7 @@ namespace Sgl::UIElements
         ValueSource _paddingSource {};
 
         FRect _textBounds {};
-        Font _font;
+        std::optional<Font> _font;
         Texture _textTexture;
-        uint32_t _fontFlags = 1;
     };
 }

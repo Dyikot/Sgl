@@ -1,5 +1,6 @@
 #include "Font.h"
 #include "../Logging.h"
+#include "../Collections/FlatMap.h"
 
 #include <stdexcept>
 #include <SDL3_ttf/SDL_ttf.h>
@@ -89,74 +90,117 @@ namespace Sgl
         return _impl == other._impl;
     }
 
-    Font::Font(FontFamily fontFamily, float size)
+    class FontFactory
     {
-        auto source = fontFamily.GetSource().u8string();
-        _impl = TTF_OpenFont(reinterpret_cast<const char*>(source.c_str()), size);
-
-        if(_impl == nullptr)
+    public:
+        static FontFactory& Instance()
         {
-            Logging::LogError("Unable to create a font: {}", SDL_GetError());
+            static FontFactory instance;
+            return instance;
         }
+
+        TTF_Font* Create(const FontInfo& fontInfo)
+        {
+            if(auto font = _fonts.Find(fontInfo))
+            {
+                return *font;
+            }
+
+            if(auto font = _pool.Find({fontInfo.family, fontInfo.size}))
+            {
+                auto newFont = TTF_CopyFont(*font);
+                Initialize(newFont, fontInfo);
+                _fonts.Add(fontInfo, newFont);
+                return newFont;
+            }
+
+            if(auto font = LoadFont(fontInfo))
+            {
+                Initialize(font, fontInfo);
+                _pool.Add({ fontInfo.family, fontInfo.size }, font);
+                _fonts.Add(fontInfo, font);
+                return font;
+            }
+            else
+            {
+                Logging::LogError("Unable to create a font: {}", SDL_GetError());
+                return nullptr;
+            }
+        }
+
+        TTF_Font* Create(const FontFamily& fontFamily, float size)
+        {
+            return Create(FontInfo
+            {
+                .family = fontFamily,
+                .size = size,
+                .outline = 0,
+                .style = FontStyle::Normal,
+                .flowDirection = FlowDirection::LeftToRight,
+                .textAlignment = TextAlignment::Left
+            });
+        }
+
+    private:
+        static TTF_Font* LoadFont(const FontInfo& fontInfo)
+        {
+            auto source = fontInfo.family.GetSource().u8string();
+            return TTF_OpenFont(reinterpret_cast<const char*>(source.c_str()), fontInfo.size);            
+        }
+
+        static void Initialize(TTF_Font* font, const FontInfo& fontInfo)
+        {
+            TTF_SetFontStyle(font, static_cast<int>(fontInfo.style));
+            TTF_SetFontOutline(font, fontInfo.outline);
+            TTF_SetFontDirection(font, Convert(fontInfo.flowDirection));
+            TTF_SetFontWrapAlignment(font, Convert(fontInfo.textAlignment));
+        }
+
+        static TTF_Direction Convert(FlowDirection flowDirection)
+        {
+            switch(flowDirection)
+            {
+                case FlowDirection::LeftToRight: return TTF_DIRECTION_LTR;
+                case FlowDirection::RightToLeft: return TTF_DIRECTION_RTL;
+                case FlowDirection::BottomToTop: return TTF_DIRECTION_BTT;
+                case FlowDirection::TopToBottom: return TTF_DIRECTION_TTB;
+                default:                         return TTF_DIRECTION_INVALID;
+            }
+        }
+
+        static TTF_HorizontalAlignment Convert(TextAlignment textAlignment)
+        {
+            switch(textAlignment)
+            {
+                case TextAlignment::Left:   return TTF_HORIZONTAL_ALIGN_LEFT;
+                case TextAlignment::Center: return TTF_HORIZONTAL_ALIGN_CENTER;
+                case TextAlignment::Right:  return TTF_HORIZONTAL_ALIGN_RIGHT;
+                default:                    return TTF_HORIZONTAL_ALIGN_INVALID;
+            }
+        }
+
+    private:
+        FlatMap<FontInfo, TTF_Font*> _fonts;
+        FlatMap<std::pair<FontFamily, float>, TTF_Font*> _pool;
+    };
+
+    Font::Font(const FontInfo& fontInfo):
+        _impl(FontFactory::Instance().Create(fontInfo))
+    {
     }
+
+    Font::Font(const FontFamily& fontFamily, float size)
+    {
+        
+    }
+
+    Font::Font(const Font& other):
+        _impl(other._impl)
+    {}
 
     Font::Font(Font&& other) noexcept:
         _impl(std::exchange(other._impl, nullptr))
     {}
-
-    Font::~Font()
-    {
-        if(_impl)
-        {
-            TTF_CloseFont(_impl);
-        }
-    }
-
-    void Font::SetSize(float size)
-    {
-        TTF_SetFontSize(_impl, size);
-    }
-
-    void Font::SetStyle(FontStyle fontStyle)
-    {
-        TTF_SetFontStyle(_impl, static_cast<int>(fontStyle));
-    }
-
-    void Font::SetOutline(int outline)
-    {
-        TTF_SetFontOutline(_impl, outline);
-    }
-
-    void Font::SetFlowDirection(FlowDirection flowDirection)
-    {
-        TTF_Direction direction;
-
-        switch(flowDirection)
-        {
-            case FlowDirection::LeftToRight: direction = TTF_DIRECTION_LTR; break;
-            case FlowDirection::RightToLeft: direction = TTF_DIRECTION_RTL; break;
-            case FlowDirection::BottomToTop: direction = TTF_DIRECTION_BTT; break;
-            case FlowDirection::TopToBottom: direction = TTF_DIRECTION_TTB; break;
-            default:                         direction = TTF_DIRECTION_INVALID; break;
-        }
-
-        TTF_SetFontDirection(_impl, direction);
-    }
-
-    void Font::SetTextAligment(TextAlignment textAlignment)
-    {
-        TTF_HorizontalAlignment alignment;
-
-        switch(textAlignment)
-        {
-            case TextAlignment::Left:   alignment = TTF_HORIZONTAL_ALIGN_LEFT; break;
-            case TextAlignment::Center: alignment = TTF_HORIZONTAL_ALIGN_CENTER; break;
-            case TextAlignment::Right:  alignment = TTF_HORIZONTAL_ALIGN_RIGHT;  break;
-            default:                    alignment = TTF_HORIZONTAL_ALIGN_INVALID; break;
-        }
-
-        TTF_SetFontWrapAlignment(_impl, alignment);
-    }
 
     Size Font::GetTextSize(const std::string text) const
     {
@@ -172,9 +216,25 @@ namespace Sgl
         return Size(width, height);
     }
 
+    Font& Font::operator=(const Font& other)
+    {
+        _impl = other._impl;
+        return *this;
+    }
+
     Font& Font::operator=(Font&& other) noexcept
     {
         _impl = std::exchange(other._impl, _impl);
         return *this;
+    }
+
+    bool FontInfo::operator==(const FontInfo& other) const
+    {
+        return family == other.family && 
+               size == other.size &&
+               outline == other.outline &&
+               style == other.style &&
+               flowDirection == other.flowDirection &&
+               textAlignment == other.textAlignment;
     }
 }
